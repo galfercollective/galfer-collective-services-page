@@ -87,11 +87,6 @@
   }
 
   .site-footer .footer-connect {
-    margin-top: 2.5rem;
-  }
-
-  .site-footer .footer-quick-links,
-  .site-footer .footer-connect {
     align-items: flex-start;
     text-align: left;
   }
@@ -120,7 +115,6 @@
   vertical-align: top;
 }
 
-.site-footer .footer-quick-links,
 .site-footer .footer-connect {
   display: flex;
   flex-direction: column;
@@ -157,7 +151,6 @@
 }
 
 @media (max-width: 1024px) {
-  .site-footer .footer-quick-links,
   .site-footer .footer-connect,
   .site-footer .footer-nav {
     align-items: flex-start;

@@ -17,16 +17,16 @@
   align-items: center;
 }
 
-/* CTA headlines — slightly smaller on all viewports */
+/* CTA headlines — matches hero headline scale */
 .apply-heading,
 .cta-title {
   margin: 0 0 1.1rem;
   font-family: "Fraunces", serif;
   font-weight: 400;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   color: #ffffff;
-  font-size: clamp(1.6rem, 2.85vw, 2.05rem) !important;
-  line-height: 1.22 !important;
+  font-size: clamp(2.25rem, 6.25vw, 4.5rem) !important;
+  line-height: 1.06 !important;
 }
 
 .apply-heading-line2,
@@ -63,7 +63,9 @@
 
   .apply-heading,
   .cta-title {
-    font-size: clamp(1.45rem, 4.2vw, 1.75rem) !important;
+    font-size: clamp(2.5rem, 11.5vw, 3.85rem) !important;
+    letter-spacing: -0.038em !important;
+    line-height: 1.06 !important;
   }
 
   .what-i-do-cta-headline {

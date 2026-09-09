@@ -863,6 +863,27 @@
     <link rel="stylesheet" href="css/shared-inner-hero-type.css?v=20260520" />
     <link rel="stylesheet" href="css/shared-buttons.css" />
     <style>
+      /* Standalone landing page: hero no longer fills the viewport, so the
+         diagnostic + CTA sit right below the button instead of a full screen down. */
+      .services-hero {
+        min-height: 0;
+        padding-top: 6.5rem;
+        padding-bottom: 3rem;
+      }
+
+      /* Make the subhead read clearly larger than the CTA lead-in below it */
+      .services-hero .services-text {
+        font-size: clamp(1.4rem, 2.2vw, 1.75rem) !important;
+        line-height: 1.5 !important;
+      }
+      @media (max-width: 960px) {
+        .services-hero .services-text {
+          font-size: 1.2rem !important;
+          line-height: 1.5 !important;
+          max-width: 26rem !important;
+        }
+      }
+
       /* Service Diagnostic — mobile (hero type: shared-inner-hero-type.css) */
       @media (max-width: 960px) {
         .diagnostic-card {

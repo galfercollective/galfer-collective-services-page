@@ -185,8 +185,6 @@
 
       .services-cta-lede {
         margin: -1.2rem 0 1.5rem;
-        font-size: 0.85rem;
-        color: var(--text-muted);
       }
 
       /* Nav removed for this landing page — logo only, centered */
@@ -871,13 +869,16 @@
         padding-bottom: 3rem;
       }
 
-      /* Subhead — still a bit larger than the CTA lead-in below it */
-      .services-hero .services-text {
+      /* Subhead + CTA lead-in — matching size and weight */
+      .services-hero .services-text,
+      .services-hero .services-cta-lede {
         font-size: clamp(1.1rem, 1.5vw, 1.3rem) !important;
         line-height: 1.5 !important;
+        color: var(--text-light) !important;
       }
       @media (max-width: 960px) {
-        .services-hero .services-text {
+        .services-hero .services-text,
+        .services-hero .services-cta-lede {
           font-size: 1.05rem !important;
           line-height: 1.5 !important;
           max-width: 26rem !important;

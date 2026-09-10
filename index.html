@@ -426,7 +426,7 @@
       }
       /* Step questions smaller than section headline (.diagnostic-title max 2rem) */
       .diagnostic-card .quiz-headline {
-        font-size: clamp(1.1rem, 2.1vw, 1.6rem);
+        font-size: calc(clamp(1.1rem, 2.1vw, 1.6rem) + 2px);
         line-height: 1.22;
       }
       .diagnostic-card .result-headline {
@@ -448,7 +448,7 @@
       }
       .quiz-instruction {
         margin: 0 0 1.15rem;
-        font-size: 14px;
+        font-size: 15px;
         line-height: 1.65;
         color: rgba(176, 179, 214, 0.92);
         font-style: italic;
@@ -514,7 +514,7 @@
       .quiz-problem__text {
         flex: 1;
         min-width: 0;
-        font-size: 14px;
+        font-size: 15px;
         line-height: 1.6;
         color: rgba(244, 245, 251, 0.96);
         text-align: left;
@@ -998,13 +998,13 @@
         }
 
         .diagnostic-card .quiz-instruction {
-          font-size: 0.8125rem;
+          font-size: 0.875rem;
           line-height: 1.58;
           margin-bottom: 1.2rem;
         }
 
         .diagnostic-card .quiz-problem__text {
-          font-size: 0.8125rem;
+          font-size: 0.875rem;
           line-height: 1.58;
         }
 
@@ -1113,7 +1113,7 @@
             <div id="diagnostic-intro">
               <p class="diagnostic-kicker">Service Diagnostic</p>
               <h2 class="diagnostic-title">
-                Every business hits a wall.
+                Every business hits a wall.<br />
                 <span class="accent">The difference is knowing which one.</span>
               </h2>
               <p class="diagnostic-text">

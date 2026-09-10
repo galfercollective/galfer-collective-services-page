@@ -11,13 +11,12 @@
 .why-work-title,
 .home-case-studies-title,
 .why-work .why-work-title,
-.diagnostic-title,
 .faq .section-title,
 .process .section-title,
 .fit .section-title,
 .behind .section-title,
 .founder-section .section-title {
-  font-family: "Fraunces", serif;
+  font-family: "Instrument Serif", serif;
   font-weight: 400;
   font-size: clamp(1.65rem, 3.1vw, 2.2rem);
   line-height: 1.12;
@@ -34,7 +33,7 @@
 .contact-hero .contact-title,
 .cs-hero .cs-title,
 .case-study-fold .hero h1 {
-  font-family: "Fraunces", serif;
+  font-family: "Instrument Serif", serif;
   font-weight: 400;
   font-size: clamp(2.25rem, 6.25vw, 4.5rem);
   line-height: 1.06;

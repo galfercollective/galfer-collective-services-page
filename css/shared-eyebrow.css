@@ -84,17 +84,17 @@
   color: #454bdd !important;
 }
 
-/* Hero headline highlights — purple */
+/* Hero headline highlights */
 .services-hero .services-title .accent,
 .about-hero .services-title .accent,
 .contact-hero .contact-title em,
 .cs-hero .cs-title .accent,
 .cs-hero .cs-title em,
 .page--case-study .hero h1 em {
-  color: #454bdd !important;
+  color: #ffffff !important;
   background: none !important;
   -webkit-background-clip: unset !important;
-  -webkit-text-fill-color: #454bdd !important;
+  -webkit-text-fill-color: #ffffff !important;
   background-clip: unset !important;
 }
 

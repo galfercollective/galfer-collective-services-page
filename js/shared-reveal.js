@@ -14,6 +14,8 @@
       Array.prototype.slice.call(main.children).forEach(function (el) {
         /* Homepage: .home-split wraps most of main; do not hide the whole band until scroll. */
         if (el && el.classList && el.classList.contains("home-split")) return;
+        /* Services ticker sits right at the fold — keep it visible immediately. */
+        if (el && el.classList && el.classList.contains("services-ticker")) return;
         add(el);
       });
     }

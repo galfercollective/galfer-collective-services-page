@@ -950,17 +950,17 @@
       /* Standalone landing page: tall, matrix-filled hero — diagnostic sits
          below the fold so the page needs a scroll to reach it. */
       .services-hero {
-        min-height: calc(100vh - 82px - 62px);
+        margin-top: -82px;
+        min-height: calc(100vh - 90px);
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding-top: 8rem;
+        padding-top: calc(82px + 8rem);
         padding-bottom: 4rem;
       }
       @media (max-width: 640px) {
         .services-hero {
-          min-height: calc(100vh - 60px - 62px);
-          padding-top: 1.25rem;
+          padding-top: calc(82px + 1.25rem);
           padding-bottom: 1rem;
         }
         .services-fine-print {

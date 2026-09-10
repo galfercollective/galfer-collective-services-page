@@ -176,7 +176,7 @@
       .services-title {
         margin: 0 0 0.85rem;
         text-align: center;
-        max-width: min(36rem, 100%);
+        max-width: min(48rem, 100%);
       }
       .services-title .accent {
         font-style: italic;
@@ -185,6 +185,46 @@
 
       .services-cta-lede {
         margin: -1.2rem 0 1.5rem;
+      }
+
+      /* Scrolling services strip below the hero */
+      .services-ticker {
+        border-top: 1px solid rgba(176, 179, 214, 0.15);
+        border-bottom: 1px solid rgba(176, 179, 214, 0.15);
+        background: rgba(15, 19, 40, 0.55);
+        overflow: hidden;
+        padding: 0.85rem 0;
+      }
+      .services-ticker-track {
+        display: flex;
+        width: max-content;
+        gap: 2.5rem;
+        animation: services-ticker-scroll 26s linear infinite;
+      }
+      .services-ticker-item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+      .services-ticker-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #454bdd;
+        box-shadow: 0 0 8px 1px rgba(69, 75, 221, 0.55);
+      }
+      @keyframes services-ticker-scroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .services-ticker-track { animation: none; }
       }
 
       /* Nav removed for this landing page — logo only, centered */
@@ -207,6 +247,11 @@
       .diagnostic {
         padding: 0 0 5.5rem;
         scroll-margin-top: 5.5rem;
+      }
+      #diagnostic-intro {
+        text-align: center;
+        max-width: 40rem;
+        margin: 0 auto 2rem;
       }
       .diagnostic-card {
         border-radius: 20px;
@@ -998,7 +1043,7 @@
         <section class="services-hero">
           <div class="container">
             <h1 class="services-title">
-              Be the one they <span class="accent">can't imagine their event without.</span>
+              Be the one they<br /><span class="accent">can't imagine their<br />event without.</span>
             </h1>
             <p class="services-text">
               We turn what you do best into experiences people notice, remember, and want to book for their next event.
@@ -1010,20 +1055,35 @@
           </div>
         </section>
 
+        <div class="services-ticker" aria-hidden="true">
+          <div class="services-ticker-track">
+            <span class="services-ticker-item"><span class="services-ticker-dot"></span>Paid Ads (Meta)</span>
+            <span class="services-ticker-item"><span class="services-ticker-dot"></span>Social Media Management</span>
+            <span class="services-ticker-item"><span class="services-ticker-dot"></span>Email Marketing &amp; Automation</span>
+            <span class="services-ticker-item"><span class="services-ticker-dot"></span>Web Design &amp; Development</span>
+            <span class="services-ticker-item"><span class="services-ticker-dot"></span>Review &amp; Reputation Management</span>
+            <span class="services-ticker-item"><span class="services-ticker-dot"></span>Paid Ads (Meta)</span>
+            <span class="services-ticker-item"><span class="services-ticker-dot"></span>Social Media Management</span>
+            <span class="services-ticker-item"><span class="services-ticker-dot"></span>Email Marketing &amp; Automation</span>
+            <span class="services-ticker-item"><span class="services-ticker-dot"></span>Web Design &amp; Development</span>
+            <span class="services-ticker-item"><span class="services-ticker-dot"></span>Review &amp; Reputation Management</span>
+          </div>
+        </div>
+
         <section class="diagnostic" id="diagnostic">
           <div class="container">
-            <div class="diagnostic-card">
-              <div id="diagnostic-intro">
-                <p class="diagnostic-kicker">Service Diagnostic</p>
-                <h2 class="diagnostic-title">
-                  Every business hits a wall.
-                  <span class="accent">The difference is knowing which one.</span>
-                </h2>
-                <p class="diagnostic-text">
-                  Select the problems you currently experience. We will map them to the services most likely to move the needle first.
-                </p>
-              </div>
+            <div id="diagnostic-intro">
+              <p class="diagnostic-kicker">Service Diagnostic</p>
+              <h2 class="diagnostic-title">
+                Every business hits a wall.
+                <span class="accent">The difference is knowing which one.</span>
+              </h2>
+              <p class="diagnostic-text">
+                Select the problems you currently experience. We will map them to the services most likely to move the needle first.
+              </p>
+            </div>
 
+            <div class="diagnostic-card">
               <div class="quiz-multistep-wrap" aria-label="Multi-step service diagnosis">
                 <div id="quiz-container" class="quiz-view quiz-view--visible">
                   <div class="quiz-inner">

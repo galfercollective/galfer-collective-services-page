@@ -98,7 +98,7 @@
   background-clip: unset !important;
 }
 
-/* Headline highlights after the hero — pink */
+/* Headline highlights after the hero */
 .headline-accent,
 .section-title .headline-accent,
 .what-i-do-title .headline-accent,
@@ -113,7 +113,7 @@
 .page--case-study h2 em,
 .quiz-headline em,
 .result-headline em {
-  color: #fe72e8 !important;
+  color: #ffffff !important;
 }
 
 .faq-kicker {

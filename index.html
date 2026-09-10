@@ -196,8 +196,10 @@
         font-weight: 400;
       }
 
-      .services-cta-lede {
-        margin: -1.2rem 0 1.5rem;
+      .services-fine-print {
+        margin: 1rem 0 0;
+        font-size: 0.85rem;
+        color: var(--text-muted);
       }
 
       /* Scrolling services strip below the hero */
@@ -943,16 +945,14 @@
         }
       }
 
-      /* Subhead + CTA lead-in — matching size and weight */
-      .services-hero .services-text,
-      .services-hero .services-cta-lede {
+      /* Subhead */
+      .services-hero .services-text {
         font-size: clamp(1.1rem, 1.5vw, 1.3rem) !important;
         line-height: 1.5 !important;
         color: var(--text-light) !important;
       }
       @media (max-width: 960px) {
-        .services-hero .services-text,
-        .services-hero .services-cta-lede {
+        .services-hero .services-text {
           font-size: 1.05rem !important;
           line-height: 1.5 !important;
           max-width: 26rem !important;
@@ -1077,10 +1077,10 @@
             <p class="services-text">
               We turn what you do best into experiences people notice, remember, and want to book for their next event.
             </p>
-            <p class="services-cta-lede">
-              Find out what's keeping you from becoming the obvious choice.
+            <a href="#diagnostic" class="btn btn-primary">SEE WHERE TO START</a>
+            <p class="services-fine-print">
+              Find out what could help you get more of the right bookings.
             </p>
-            <a href="#diagnostic" class="btn btn-primary">FIND YOUR GROWTH BLOCKER</a>
           </div>
         </section>
 

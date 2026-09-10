@@ -178,6 +178,19 @@
         text-align: center;
         max-width: min(48rem, 100%);
       }
+      .services-title .mobile-break {
+        display: none;
+      }
+      @media (max-width: 960px) {
+        .services-title .mobile-break {
+          display: inline;
+        }
+      }
+      @media (min-width: 961px) {
+        .services-title {
+          max-width: min(38rem, 100%);
+        }
+      }
       .services-title .accent {
         font-style: italic;
         font-weight: 400;
@@ -245,7 +258,7 @@
         text-align: center;
       }
       .diagnostic {
-        padding: 0 0 5.5rem;
+        padding: 3.5rem 0 5.5rem;
         scroll-margin-top: 5.5rem;
       }
       #diagnostic-intro {
@@ -913,6 +926,22 @@
         padding-top: 6.5rem;
         padding-bottom: 3rem;
       }
+      @media (max-width: 640px) {
+        .services-hero {
+          padding-top: 2rem;
+          padding-bottom: 2.25rem;
+        }
+      }
+
+      /* Bigger hero headline */
+      .services-hero .services-title {
+        font-size: clamp(2.6rem, 7vw, 5.25rem) !important;
+      }
+      @media (max-width: 960px) {
+        .services-hero .services-title {
+          font-size: clamp(2.1rem, 8.5vw, 2.75rem) !important;
+        }
+      }
 
       /* Subhead + CTA lead-in — matching size and weight */
       .services-hero .services-text,
@@ -1043,7 +1072,7 @@
         <section class="services-hero">
           <div class="container">
             <h1 class="services-title">
-              Be the one they<br /><span class="accent">can't imagine their<br />event without.</span>
+              Be the one they <br class="mobile-break" /><span class="accent">can't imagine their <br class="mobile-break" />event without.</span>
             </h1>
             <p class="services-text">
               We turn what you do best into experiences people notice, remember, and want to book for their next event.

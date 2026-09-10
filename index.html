@@ -165,6 +165,7 @@
         position: relative;
         overflow: hidden;
         text-align: center;
+        background: #0f1328;
       }
       .hero-rain-canvas {
         position: absolute;
@@ -198,8 +199,16 @@
       .services-title .mobile-break {
         display: none;
       }
+      .services-title .desktop-break {
+        display: none;
+      }
       @media (max-width: 960px) {
         .services-title .mobile-break {
+          display: inline;
+        }
+      }
+      @media (min-width: 961px) {
+        .services-title .desktop-break {
           display: inline;
         }
       }
@@ -938,17 +947,21 @@
     <link rel="stylesheet" href="css/shared-inner-hero-type.css?v=20260520" />
     <link rel="stylesheet" href="css/shared-buttons.css" />
     <style>
-      /* Standalone landing page: hero no longer fills the viewport, so the
-         diagnostic + CTA sit right below the button instead of a full screen down. */
+      /* Standalone landing page: tall, matrix-filled hero — diagnostic sits
+         below the fold so the page needs a scroll to reach it. */
       .services-hero {
-        min-height: 0;
-        padding-top: 6.5rem;
-        padding-bottom: 3rem;
+        min-height: calc(100vh - 82px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 8rem;
+        padding-bottom: 4rem;
       }
       @media (max-width: 640px) {
         .services-hero {
-          padding-top: 2rem;
-          padding-bottom: 2.25rem;
+          min-height: calc(100vh - 60px);
+          padding-top: 6rem;
+          padding-bottom: 3rem;
         }
       }
 
@@ -963,7 +976,7 @@
       }
       @media (max-width: 960px) {
         .services-hero .services-title {
-          font-size: clamp(2.1rem, 8.5vw, 2.75rem) !important;
+          font-size: clamp(2.4rem, 10vw, 3.2rem) !important;
         }
       }
 
@@ -1099,7 +1112,7 @@
           <canvas class="hero-rain-canvas" id="hero-rain-canvas" aria-hidden="true"></canvas>
           <div class="container">
             <h1 class="services-title">
-              Be the One They<br /><span class="accent">Can&rsquo;t Imagine Their <br class="mobile-break" />Event Without.</span>
+              Be the One They <br class="mobile-break" /><span class="accent">Can&rsquo;t <br class="desktop-break" />Imagine Their <br class="mobile-break" />Event Without.</span>
             </h1>
             <p class="services-text">
               We turn what you do best into experiences people notice, remember, and want to book for their next event.

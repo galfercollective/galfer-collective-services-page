@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KQWGXNBB24"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-KQWGXNBB24');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1024" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/favicon.png" />
+    <title>Galfer Collective | Links</title>
+    <meta
+      name="description"
+      content="Book a call, find your growth blocker, or get in touch with Galfer Collective."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Galfer Collective" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Galfer Collective | Links" />
+    <meta
+      property="og:description"
+      content="Book a call, find your growth blocker, or get in touch with Galfer Collective."
+    />
+    <meta property="og:image" content="https://galfercollective.com/assets/og-share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Galfer Collective — conversion-engineered marketing for ambitious brands" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Galfer Collective | Links" />
+    <meta
+      name="twitter:description"
+      content="Book a call, find your growth blocker, or get in touch with Galfer Collective."
+    />
+    <meta name="twitter:image" content="https://galfercollective.com/assets/og-share.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #0d1024;
+        --indigo: #454bdd;
+        --indigo-hover: #3a41c4;
+        --white: #f9f9f9;
+        --lime: #d8e950;
+        --pink: #fe72e8;
+        --cyan: #08f4f1;
+        --muted: #aeb3cc;
+        --line: rgba(176, 179, 214, 0.18);
+        --card: rgba(15, 21, 60, 0.72);
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--navy);
+        color: var(--white);
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      html { overflow-x: clip; }
+      a { color: inherit; text-decoration: none; }
+
+      /* —— Page shell (grid + matrix rain, same feel as the services page) —— */
+      .page {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, #0b0e22 0%, var(--navy) 45%, var(--navy) 100%);
+      }
+      .page::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: linear-gradient(rgba(176, 179, 214, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(176, 179, 214, 0.06) 1px, transparent 1px);
+        background-size: 56px 56px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .rain-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.12;
+        pointer-events: none;
+        z-index: 0;
+        image-rendering: pixelated;
+        -webkit-font-smoothing: none;
+      }
+      /* Soft vignette so the link stack always reads cleanly over the rain */
+      .page::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba(13, 16, 36, 0.92), rgba(13, 16, 36, 0.35) 70%, transparent);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .page > *:not(.rain-canvas) { position: relative; z-index: 1; }
+
+      /* —— Header (logo, same as services page) —— */
+      .page > .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        background: linear-gradient(to bottom, rgba(13, 16, 36, 0.92), rgba(13, 16, 36, 0.7));
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        position: relative;
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 0.85rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .logo-img {
+        height: 44px;
+        width: auto;
+        display: block;
+      }
+      .share-btn {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(249, 249, 249, 0.04);
+        color: var(--white);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease;
+      }
+      .share-btn:hover { background: rgba(69, 75, 221, 0.25); border-color: rgba(69, 75, 221, 0.6); }
+      .share-btn svg { width: 18px; height: 18px; }
+
+      /* —— Profile —— */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 580px;
+        margin: 0 auto;
+        padding: 2.75rem 1rem 3rem;
+      }
+      .profile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 2.25rem;
+      }
+      .avatar {
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        padding: 3px;
+        background: conic-gradient(from 210deg, var(--indigo), var(--pink), var(--lime), var(--cyan), var(--indigo));
+        box-shadow: 0 0 36px rgba(69, 75, 221, 0.45);
+        margin-bottom: 1.25rem;
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        display: block;
+        background: var(--white);
+        border: 3px solid var(--navy);
+        object-fit: cover;
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        border: 1px solid rgba(216, 233, 80, 0.4);
+        background: rgba(216, 233, 80, 0.08);
+        color: var(--lime);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--lime);
+        box-shadow: 0 0 10px 2px rgba(216, 233, 80, 0.6);
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      .profile-name {
+        margin: 0 0 0.6rem;
+        font-size: clamp(1.9rem, 6vw, 2.5rem);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        color: var(--white);
+      }
+      .profile-name .accent { color: var(--indigo); }
+      .profile-bio {
+        margin: 0;
+        max-width: 26rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      /* —— Link stack —— */
+      .links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+      .link-card {
+        --accent: var(--indigo);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        padding: 0.9rem 1rem 0.9rem 0.9rem;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transition: transform 0.22s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.3s ease;
+      }
+      .link-card:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .link-card:hover {
+          transform: translateY(-3px);
+          border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+          box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4), 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+        }
+        .link-card:hover .link-arrow { transform: translateX(3px); color: var(--accent); }
+      }
+      .link-card:active { transform: scale(0.985); }
+
+      .link-icon {
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+        color: var(--accent);
+      }
+      .link-icon svg { width: 22px; height: 22px; }
+      .link-body {
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+      }
+      .link-title {
+        display: block;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.3;
+        color: var(--white);
+      }
+      .link-sub {
+        display: block;
+        margin-top: 0.15rem;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .link-arrow {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        color: rgba(174, 179, 204, 0.7);
+        transition: transform 0.22s ease, color 0.22s ease;
+      }
+
+      .link-card--lime { --accent: var(--lime); }
+      .link-card--pink { --accent: var(--pink); }
+      .link-card--cyan { --accent: var(--cyan); }
+
+      /* Featured: solid indigo, like the primary button */
+      .link-card--featured {
+        background: var(--indigo);
+        border-color: rgba(249, 249, 249, 0.18);
+        box-shadow: 0 12px 32px rgba(69, 75, 221, 0.45);
+        padding-top: 1.1rem;
+        padding-bottom: 1.1rem;
+      }
+      .link-card--featured .link-icon {
+        background: rgba(249, 249, 249, 0.14);
+        border-color: rgba(249, 249, 249, 0.3);
+        color: var(--white);
+      }
+      .link-card--featured .link-sub { color: rgba(249, 249, 249, 0.82); }
+      .link-card--featured .link-arrow { color: var(--white); }
+      @media (hover: hover) and (pointer: fine) {
+        .link-card--featured:hover {
+          background: var(--indigo-hover);
+          border-color: rgba(249, 249, 249, 0.3);
+          box-shadow: 0 16px 38px rgba(69, 75, 221, 0.55);
+        }
+        .link-card--featured:hover .link-arrow { color: var(--white); }
+      }
+      .link-badge {
+        display: inline-block;
+        margin-left: 0.45rem;
+        padding: 0.12rem 0.5rem;
+        border-radius: 999px;
+        background: var(--lime);
+        color: var(--navy);
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        vertical-align: 0.15em;
+      }
+
+      .links-label {
+        margin: 1.4rem 0 0.1rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(174, 179, 204, 0.75);
+        text-align: center;
+      }
+
+      /* —— Services ticker (same as services page) —— */
+      .ticker {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: rgba(13, 16, 36, 0.7);
+        overflow: hidden;
+        padding: 0.85rem 0;
+      }
+      .ticker-track {
+        display: flex;
+        width: max-content;
+        gap: 2.5rem;
+        animation: ticker-scroll 26s linear infinite;
+      }
+      .ticker-item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .ticker-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--indigo);
+        box-shadow: 0 0 8px 1px rgba(69, 75, 221, 0.55);
+      }
+      .ticker-item:nth-child(5n + 2) .ticker-dot { background: var(--pink); box-shadow: 0 0 8px 1px rgba(254, 114, 232, 0.55); }
+      .ticker-item:nth-child(5n + 3) .ticker-dot { background: var(--lime); box-shadow: 0 0 8px 1px rgba(216, 233, 80, 0.55); }
+      .ticker-item:nth-child(5n + 4) .ticker-dot { background: var(--cyan); box-shadow: 0 0 8px 1px rgba(8, 244, 241, 0.55); }
+      @keyframes ticker-scroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+
+      .site-footer {
+        padding: 1.4rem 1rem 1.8rem;
+        text-align: center;
+        font-size: 0.78rem;
+        color: rgba(174, 179, 204, 0.7);
+      }
+      .site-footer a { color: var(--white); font-weight: 600; }
+      .site-footer a:hover { color: var(--cyan); }
+
+      /* Copy / share toast */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 1.5rem;
+        transform: translate(-50%, 20px);
+        padding: 0.65rem 1.1rem;
+        border-radius: 999px;
+        background: var(--white);
+        color: var(--navy);
+        font-size: 0.85rem;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        z-index: 20;
+      }
+      .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+      /* Entrance */
+      .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        animation: reveal-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+        animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+      }
+      @keyframes reveal-in {
+        to { opacity: 1; transform: none; }
+      }
+
+      @media (max-width: 480px) {
+        main { padding: 2rem 1rem 2.5rem; }
+        .logo-img { height: 38px; }
+        .avatar { width: 92px; height: 92px; }
+        .link-icon { width: 44px; height: 44px; border-radius: 12px; }
+        .link-title { font-size: 0.95rem; }
+        .link-sub { font-size: 0.8rem; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal { opacity: 1; transform: none; animation: none; }
+        .ticker-track, .status-dot { animation: none; }
+        .link-card, .link-arrow { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <canvas class="rain-canvas" id="rain-canvas" aria-hidden="true"></canvas>
+
+      <header class="site-header">
+        <div class="header-inner">
+          <a href="https://galfercollective.com" aria-label="Galfer Collective home">
+            <img src="assets/GC-white.svg" alt="Galfer Collective" class="logo-img" />
+          </a>
+          <button type="button" class="share-btn" id="share-btn" aria-label="Share this page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="profile">
+          <div class="avatar reveal" style="--i: 0">
+            <img src="assets/favicon.png" alt="" />
+          </div>
+          <span class="status-pill reveal" style="--i: 1"><span class="status-dot"></span>Taking new clients</span>
+          <h1 class="profile-name reveal" style="--i: 2">Galfer <span class="accent">Collective</span></h1>
+          <p class="profile-bio reveal" style="--i: 3">
+            Conversion-engineered marketing for ambitious brands. Pick where you want to start.
+          </p>
+        </section>
+
+        <!--
+          LINKS — edit the href on each card below.
+          data-track is sent to Google Analytics as the click label.
+        -->
+        <ul class="links">
+          <li class="reveal" style="--i: 4">
+            <!-- BOOK A CALL: replace with your booking link -->
+            <a
+              class="link-card link-card--featured"
+              href="https://api.leadconnectorhq.com/widget/booking/eCt4RbT1GTF0DirkTzNL"
+              target="_blank"
+              rel="noopener"
+              data-track="book_a_call"
+            >
+              <span class="link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 16l2 2 4-4"/></svg>
+              </span>
+              <span class="link-body">
+                <span class="link-title">Book a call <span class="link-badge">Free</span></span>
+                <span class="link-sub">30 minutes. No pitch. Just an honest conversation.</span>
+              </span>
+              <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+
+          <li class="reveal" style="--i: 5">
+            <!-- FIND YOUR GROWTH BLOCKER: replace with your services diagnostic link -->
+            <a
+              class="link-card link-card--lime"
+              href="https://inquire.galfercollective.com/#diagnostic"
+              target="_blank"
+              rel="noopener"
+              data-track="growth_blocker"
+            >
+              <span class="link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+              </span>
+              <span class="link-body">
+                <span class="link-title">Find your growth blocker</span>
+                <span class="link-sub">A 2-minute diagnostic that shows you where to focus first.</span>
+              </span>
+              <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+
+          <li class="reveal" style="--i: 6">
+            <!-- EMAIL: replace with your email address -->
+            <a
+              class="link-card link-card--pink"
+              href="mailto:hello@galfercollective.com"
+              data-track="email"
+            >
+              <span class="link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+              </span>
+              <span class="link-body">
+                <span class="link-title">Send us an email</span>
+                <span class="link-sub">Questions, partnerships, or just to say hi.</span>
+              </span>
+              <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+
+          <li class="reveal" style="--i: 7">
+            <a
+              class="link-card link-card--cyan"
+              href="https://galfercollective.com"
+              target="_blank"
+              rel="noopener"
+              data-track="website"
+            >
+              <span class="link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>
+              </span>
+              <span class="link-body">
+                <span class="link-title">Visit our website</span>
+                <span class="link-sub">Services, case studies, and how we work.</span>
+              </span>
+              <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+        </ul>
+      </main>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span class="ticker-item"><span class="ticker-dot"></span>Paid Ads (Meta)</span>
+          <span class="ticker-item"><span class="ticker-dot"></span>Social Media Management</span>
+          <span class="ticker-item"><span class="ticker-dot"></span>Email Marketing &amp; Automation</span>
+          <span class="ticker-item"><span class="ticker-dot"></span>Web Design &amp; Development</span>
+          <span class="ticker-item"><span class="ticker-dot"></span>Review &amp; Reputation Management</span>
+          <span class="ticker-item"><span class="ticker-dot"></span>Paid Ads (Meta)</span>
+          <span class="ticker-item"><span class="ticker-dot"></span>Social Media Management</span>
+          <span class="ticker-item"><span class="ticker-dot"></span>Email Marketing &amp; Automation</span>
+          <span class="ticker-item"><span class="ticker-dot"></span>Web Design &amp; Development</span>
+          <span class="ticker-item"><span class="ticker-dot"></span>Review &amp; Reputation Management</span>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        &copy; <span id="year">2026</span> <a href="https://galfercollective.com" target="_blank" rel="noopener">Galfer Collective</a>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var yearEl = document.getElementById("year");
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+        var toast = document.getElementById("toast");
+        var toastTimer;
+        function showToast(msg) {
+          if (!toast) return;
+          toast.textContent = msg;
+          toast.classList.add("is-visible");
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(function () {
+            toast.classList.remove("is-visible");
+          }, 2200);
+        }
+
+        // Click tracking → Google Analytics
+        document.querySelectorAll("[data-track]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            if (typeof gtag === "function") {
+              gtag("event", "link_click", {
+                link_label: el.getAttribute("data-track"),
+                link_url: el.getAttribute("href")
+              });
+            }
+          });
+        });
+
+        // Share: native sheet on mobile, copy link elsewhere
+        var shareBtn = document.getElementById("share-btn");
+        if (shareBtn) {
+          shareBtn.addEventListener("click", function () {
+            var data = { title: document.title, url: window.location.href };
+            if (navigator.share) {
+              navigator.share(data).catch(function () {});
+              return;
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(data.url).then(
+                function () { showToast("Link copied"); },
+                function () { showToast(data.url); }
+              );
+            } else {
+              showToast(data.url);
+            }
+          });
+        }
+      })();
+    </script>
+    <script src="js/matrix-rain.js"></script>
+  </body>
+</html>

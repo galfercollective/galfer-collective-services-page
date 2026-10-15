@@ -16,8 +16,7 @@
 .fit .section-title,
 .behind .section-title,
 .founder-section .section-title {
-  font-family: "Instrument Serif", serif;
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(1.65rem, 3.1vw, 2.2rem);
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -33,11 +32,10 @@
 .contact-hero .contact-title,
 .cs-hero .cs-title,
 .case-study-fold .hero h1 {
-  font-family: "Instrument Serif", serif;
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(2.25rem, 6.25vw, 4.5rem);
   line-height: 1.06;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
   color: #ffffff;
   white-space: normal;
   max-width: 100%;

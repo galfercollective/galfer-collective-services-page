@@ -1,8 +1,8 @@
-# Galfer Collective — Links
+# Galfer Collective — Contact
 
 Linktree-style page built from the services page look (navy grid, metric rain, services ticker), set in Inter.
 
-Self-contained: copy this folder into its own repo (or point GitHub Pages at it) and it works as-is.
+Served at **contact.galfercollective.com** via GitHub Pages (see `CNAME`).
 
 ## Editing links
 
@@ -10,9 +10,9 @@ Open `index.html` and change the `href` on each card in the `<ul class="links">`
 
 | Card | Current link |
 | --- | --- |
-| Book a call | GHL booking widget (`eCt4RbT1GTF0DirkTzNL`) |
+| Book a call | `https://cal.com/zyrene-fernandez/strategy-call` |
 | Find your growth blocker | `https://inquire.galfercollective.com/#diagnostic` |
-| Send us an email | `mailto:hello@galfercollective.com` |
+| Send us an email | `mailto:zyrene@galfercollective.com` |
 | Visit our website | `https://galfercollective.com` |
 
 Clicks are sent to Google Analytics as `link_click` events (label = the card's `data-track`).

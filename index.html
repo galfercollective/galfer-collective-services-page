@@ -57,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@200;300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -314,7 +314,8 @@
         font-size: clamp(1.75rem, 3.4vw, 2.5rem);
         line-height: 1.18;
         letter-spacing: -0.02em;
-        font-weight: 600;
+        font-family: "Fraunces", serif;
+        font-weight: 400;
         color: #ffffff;
       }
       .diagnostic-text {
@@ -334,11 +335,13 @@
         margin: 0.25rem -0.25rem 0;
       }
       .diagnostic-card .quiz-multistep-wrap #quiz-container,
+      .diagnostic-card .quiz-multistep-wrap #leadform-container,
       .diagnostic-card .quiz-multistep-wrap #loading-container,
       .diagnostic-card .quiz-multistep-wrap #result-container {
         min-height: auto;
       }
-      .diagnostic-card #quiz-container {
+      .diagnostic-card #quiz-container,
+      .diagnostic-card #leadform-container {
         padding: 1rem 0 1.5rem;
       }
       .diagnostic-card #loading-container {
@@ -369,6 +372,7 @@
         flex: 0 1 auto;
       }
       #quiz-container,
+      #leadform-container,
       #loading-container,
       #result-container {
         display: none;
@@ -378,11 +382,13 @@
         box-sizing: border-box;
       }
       #quiz-container.quiz-view--visible,
+      #leadform-container.quiz-view--visible,
       #loading-container.quiz-view--visible,
       #result-container.quiz-view--visible {
         display: flex;
       }
-      #quiz-container {
+      #quiz-container,
+      #leadform-container {
         padding: 2.5rem 1.5rem 3.5rem;
       }
       .quiz-inner {
@@ -435,9 +441,10 @@
       }
       .quiz-headline {
         margin: 0 0 0.85rem;
+        font-family: "Fraunces", serif;
         font-size: clamp(1.75rem, 4vw, 38px);
         line-height: 1.2;
-        font-weight: 600;
+        font-weight: 400;
         letter-spacing: -0.02em;
         color: #ffffff;
         max-width: 100%;
@@ -624,6 +631,74 @@
         line-height: 1.45;
         text-align: left;
       }
+      #leadform-container {
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .leadform-inner {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .lead-field {
+        margin-bottom: 1rem;
+      }
+      .lead-field label {
+        display: block;
+        margin: 0 0 0.4rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgba(176, 179, 214, 0.92);
+      }
+      .lead-field input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.85rem 1rem;
+        border-radius: 12px;
+        border: 1px solid rgba(158, 169, 235, 0.28);
+        background: rgba(20, 26, 58, 0.72);
+        color: #f4f5fb;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+      .lead-field input::placeholder {
+        color: rgba(176, 179, 214, 0.55);
+      }
+      .lead-field input:focus {
+        outline: none;
+        border-color: rgba(69, 75, 221, 0.75);
+        background: rgba(23, 29, 66, 0.82);
+      }
+      .lead-field input:invalid:not(:placeholder-shown) {
+        border-color: rgba(252, 129, 129, 0.65);
+      }
+      .lead-consent-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        margin: 0.25rem 0 1.5rem;
+        cursor: pointer;
+      }
+      .lead-consent-row input[type="checkbox"] {
+        flex-shrink: 0;
+        width: 19px;
+        height: 19px;
+        margin-top: 0.15rem;
+        accent-color: #454bdd;
+        cursor: pointer;
+      }
+      .lead-consent-row span {
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: rgba(209, 213, 219, 0.9);
+      }
       #loading-container {
         align-items: center;
         justify-content: center;
@@ -666,8 +741,9 @@
       }
       .loading-line1 {
         margin: 0 0 0.5rem;
+        font-family: "Fraunces", serif;
         font-size: clamp(1.35rem, 3vw, 1.65rem);
-        font-weight: 600;
+        font-weight: 400;
         color: #ffffff;
       }
       .loading-line2 {
@@ -697,9 +773,10 @@
       }
       .result-headline {
         margin: 0 0 1.25rem;
+        font-family: "Fraunces", serif;
         font-size: clamp(1.65rem, 3.5vw, 2.1rem);
         line-height: 1.15;
-        font-weight: 600;
+        font-weight: 400;
         color: #ffffff;
       }
       .result-headline em {
@@ -999,7 +1076,8 @@
           padding: 1.5rem 1.2rem;
         }
 
-        .diagnostic-card #quiz-container {
+        .diagnostic-card #quiz-container,
+        .diagnostic-card #leadform-container {
           padding: 0.85rem 0 1.35rem;
         }
 
@@ -1159,30 +1237,60 @@
                   </div>
                 </div>
 
+                <div id="leadform-container" class="quiz-view" aria-live="polite">
+                  <div class="leadform-inner">
+                    <p class="result-eyebrow">Almost there</p>
+                    <h2 class="quiz-headline">Where should we send <em>your results?</em></h2>
+                    <p class="quiz-sub">We&rsquo;ll put together your recommendations and email them straight to you.</p>
+                    <form id="diagnostic-lead-form" novalidate>
+                      <div class="lead-field">
+                        <label for="lead-first-name">First name</label>
+                        <input type="text" id="lead-first-name" name="firstName" autocomplete="given-name" required />
+                      </div>
+                      <div class="lead-field">
+                        <label for="lead-email">Email</label>
+                        <input type="email" id="lead-email" name="email" autocomplete="email" required />
+                      </div>
+                      <div class="lead-field">
+                        <label for="lead-phone">Phone</label>
+                        <input type="tel" id="lead-phone" name="phone" autocomplete="tel" required />
+                      </div>
+                      <label class="lead-consent-row" for="lead-consent">
+                        <input type="checkbox" id="lead-consent" name="consent" required />
+                        <span>I&rsquo;d like to receive my results and occasional emails from Galfer Collective.</span>
+                      </label>
+                      <div class="quiz-actions">
+                        <button type="button" class="quiz-back" id="leadform-back">Back</button>
+                        <div class="quiz-actions-right">
+                          <button type="submit" class="btn btn-primary quiz-next" id="leadform-submit">Get my results</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
                 <div id="loading-container" class="quiz-view" aria-live="polite" aria-busy="true">
                   <div class="loading-inner">
                     <div class="loading-dots" aria-hidden="true">
                       <span></span><span></span><span></span>
                     </div>
-                    <p class="loading-line1">Reading your answers.</p>
-                    <p class="loading-line2">Every business is different. Give us a moment.</p>
+                    <p class="loading-line1">Sending your results.</p>
+                    <p class="loading-line2">This only takes a second.</p>
                   </div>
                 </div>
 
                 <div id="result-container" class="quiz-view">
                   <div class="result-inner">
-                    <p class="result-eyebrow">Your diagnosis</p>
-                    <h2 class="result-headline" id="result-headline"></h2>
+                    <p class="result-eyebrow">You&rsquo;re all set</p>
+                    <h2 class="result-headline" id="result-headline">Check your inbox.</h2>
                     <div class="result-summary-box" id="result-summary-box"></div>
-                    <p class="result-services-kicker" id="result-services-kicker" hidden>Recommended services</p>
-                    <div class="result-pills" id="result-pills"></div>
                     <div class="result-booking-box" id="result-booking-box">
                       <p id="result-booking-copy"></p>
                       <a href="#booking" class="btn btn-primary quiz-next" id="result-cta"></a>
                       <p class="result-note" id="result-cta-note"></p>
                     </div>
                     <button type="button" class="result-restart" id="diagnostic-restart">
-                      Run diagnosis again
+                      Start over
                     </button>
                   </div>
                 </div>
@@ -1199,7 +1307,7 @@
         >
           <div class="container">
             <div class="services-booking-inner">
-              <h2 class="services-booking-title">Book your consultation</h2>
+              <h2 class="services-booking-title">Book your free strategy call</h2>
               <p class="services-booking-lede" id="services-booking-lede">
                 Choose a time below.
               </p>
@@ -1216,6 +1324,17 @@
     </div>
     <script>
       (function() {
+        var VENDOR_TYPES = [
+          "Photographer / Videographer",
+          "DJ / Live Entertainment",
+          "Caterer",
+          "Venue",
+          "Event Planner / Coordinator",
+          "Florist / Decor",
+          "Rentals & Equipment",
+          "Other"
+        ];
+
         var QUIZ_CATEGORIES = [
           {
             eyebrow: "Paid Advertising",
@@ -1250,12 +1369,12 @@
             headlineBefore: "What happens ",
             headlineEm: "after someone shows interest?",
             sub:
-              "This section is about how you follow up with leads and whether your list is working for you.",
+              "This section is about how you follow up with inquiries and whether your list is working for you.",
             serviceKey: "Email Marketing & Automation",
             problems: [
-              "I follow up with leads manually and it is not sustainable",
-              "I have a contact list I never actually use",
-              "Leads go quiet and I do not know when or how to follow up"
+              "I follow up with inquiries manually and it is not sustainable",
+              "I have a list of past clients and leads I never actually use",
+              "People ask about pricing or availability, then go quiet"
             ]
           },
           {
@@ -1263,11 +1382,11 @@
             headlineBefore: "Is your website ",
             headlineEm: "doing its job?",
             sub:
-              "Your website should be converting visitors into inquiries. This section is about whether it is.",
+              "Your website should be turning visitors into inquiries and bookings. This section is about whether it is.",
             serviceKey: "Web Design & Development",
             problems: [
               "My site was built years ago and looks outdated",
-              "Visitors cannot find what they need and do not take action",
+              "Visitors can't find my pricing, packages, or availability",
               "People land on my site and leave without reaching out"
             ]
           },
@@ -1304,17 +1423,20 @@
         var mount = document.getElementById("quiz-steps-mount");
         var progressEl = document.getElementById("quiz-progress");
         var quizContainer = document.getElementById("quiz-container");
+        var leadformContainer = document.getElementById("leadform-container");
         var loadingContainer = document.getElementById("loading-container");
         var resultContainer = document.getElementById("result-container");
         var diagnosticIntro = document.getElementById("diagnostic-intro");
-        if (!mount || !progressEl || !quizContainer || !loadingContainer || !resultContainer) return;
+        if (!mount || !progressEl || !quizContainer || !leadformContainer || !loadingContainer || !resultContainer) return;
+
+        var VENDOR_STEP_INDEX = 0;
+        var REVENUE_STEP_INDEX = QUIZ_CATEGORIES.length + 1;
+        var TOTAL_QUIZ_STEPS = QUIZ_CATEGORIES.length + 2;
 
         var currentStep = 0;
         var selections = QUIZ_CATEGORIES.map(function() {
           return [];
         });
-        var REVENUE_STEP_INDEX = QUIZ_CATEGORIES.length;
-        var TOTAL_QUIZ_STEPS = QUIZ_CATEGORIES.length + 1;
         var REVENUE_BRACKETS = [
           "Under $5,000",
           "$5,000 – $10,000",
@@ -1325,8 +1447,11 @@
           "$250,000+"
         ];
         var revenueBracket = null;
-        /** Set in buildResult; applied on first "BOOK A CALL" click (GHL query keys). */
+        var vendorType = null;
+        /** Set once the quiz portion is done; applied on first "BOOK A CALL" click (GHL query keys). */
         var pendingBookingPayload = null;
+        /** Set on lead-form submit; carries contact info + diagnosis for the webhook payload. */
+        var lastSubmittedLead = null;
 
         function escapeHtml(s) {
           return String(s)
@@ -1338,6 +1463,7 @@
 
         function showView(which) {
           quizContainer.classList.toggle("quiz-view--visible", which === "quiz");
+          leadformContainer.classList.toggle("quiz-view--visible", which === "leadform");
           loadingContainer.classList.toggle("quiz-view--visible", which === "loading");
           resultContainer.classList.toggle("quiz-view--visible", which === "result");
           if (which === "loading") {
@@ -1346,7 +1472,7 @@
             loadingContainer.setAttribute("aria-busy", "false");
           }
           if (diagnosticIntro) {
-            if (which === "result") {
+            if (which === "leadform" || which === "result") {
               diagnosticIntro.setAttribute("hidden", "");
             } else {
               diagnosticIntro.removeAttribute("hidden");
@@ -1354,15 +1480,23 @@
           }
         }
 
+        function resetLeadForm() {
+          var form = document.getElementById("diagnostic-lead-form");
+          if (form) form.reset();
+        }
+
         function resetDiagnosticQuiz() {
           currentStep = 0;
           revenueBracket = null;
+          vendorType = null;
           selections = QUIZ_CATEGORIES.map(function() {
             return [];
           });
+          pendingBookingPayload = null;
+          lastSubmittedLead = null;
+          resetLeadForm();
           hideServicesBookingSection();
           resetDiagnosticBookingIframe();
-          pendingBookingPayload = null;
           showView("quiz");
           renderProgress();
           renderStep();
@@ -1413,7 +1547,8 @@
         var DIAGNOSTIC_URL_MAX = {
           recommended_services: 400,
           current_business_problems: 2800,
-          avg_monthly_revenue: 120
+          avg_monthly_revenue: 120,
+          vendor_type: 60
         };
 
         function truncateForUrl(str, max) {
@@ -1441,14 +1576,48 @@
 
         var GHL_BOOKING_BASE = "https://api.leadconnectorhq.com/widget/booking/eCt4RbT1GTF0DirkTzNL";
 
-        function buildDiagnosticBookingParams(
-          hasFlagged,
-          orderedFlagged,
-          serviceNames,
-          focusNow,
-          summaryIntro,
-          sentences
-        ) {
+        /**
+         * GoHighLevel lead capture — connect this once so diagnostic
+         * submissions are recorded in your CRM and trigger a results email:
+         *
+         * 1. In GHL: Automation -> Workflows -> Create Workflow -> start blank.
+         * 2. Add Trigger -> "Inbound Webhook". Save it, then copy the webhook
+         *    URL it generates (looks like
+         *    https://services.leadconnectorhq.com/hooks/XXXXXXXXXXXXXXXXXXXXXX).
+         * 3. Paste that URL as the value of DIAGNOSTIC_WEBHOOK_URL below.
+         * 4. In the same workflow add a "Create/Update Contact" action that
+         *    maps firstName / email / phone from the webhook payload, then
+         *    add a "Send Email" action that emails the lead their results —
+         *    use these payload fields as merge data:
+         *      vendorType               e.g. "Photographer / Videographer"
+         *      avgMonthlyRevenue        e.g. "$10,000 – $25,000"
+         *      recommendedServices      array of service names, highest priority first
+         *      currentBusinessProblems  plain-text list, "Service: problem" per line
+         *      summary                  one-line takeaway for the top of the email
+         * Until DIAGNOSTIC_WEBHOOK_URL is set below, the page still shows the
+         * "check your inbox" confirmation, but nothing is actually sent or
+         * recorded anywhere.
+         */
+        var DIAGNOSTIC_WEBHOOK_URL = "";
+
+        function sendDiagnosticWebhook(payload) {
+          if (!DIAGNOSTIC_WEBHOOK_URL) {
+            console.warn(
+              "Galfer Collective diagnostic: DIAGNOSTIC_WEBHOOK_URL is not set, so this submission was not sent to GHL.",
+              payload
+            );
+            return Promise.resolve();
+          }
+          return fetch(DIAGNOSTIC_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }).catch(function(err) {
+            console.error("Galfer Collective diagnostic: webhook submission failed", err);
+          });
+        }
+
+        function buildDiagnosticBookingParams(diagnosis) {
           var q = new URLSearchParams();
           if (revenueBracket) {
             q.set(
@@ -1456,31 +1625,26 @@
               truncateForUrl(revenueBracket, DIAGNOSTIC_URL_MAX.avg_monthly_revenue)
             );
           }
-          if (!hasFlagged || !orderedFlagged || !orderedFlagged.length) {
+          if (vendorType) {
+            q.set("vendor_type", truncateForUrl(vendorType, DIAGNOSTIC_URL_MAX.vendor_type));
+          }
+          if (!diagnosis || !diagnosis.hasFlagged || !diagnosis.orderedFlagged || !diagnosis.orderedFlagged.length) {
             return q;
           }
-          var recommended = serviceNames.join(", ");
-          var problemsText = buildCurrentBusinessProblemsText(orderedFlagged);
+          var recommended = diagnosis.serviceNames.join(", ");
           q.set(
             "recommended_services",
             truncateForUrl(recommended, DIAGNOSTIC_URL_MAX.recommended_services)
           );
           q.set(
             "current_business_problems",
-            truncateForUrl(problemsText, DIAGNOSTIC_URL_MAX.current_business_problems)
+            truncateForUrl(diagnosis.problemsText, DIAGNOSTIC_URL_MAX.current_business_problems)
           );
           return q;
         }
 
         function diagnosticBookingUrlFromPayload(p) {
-          var q = buildDiagnosticBookingParams(
-            p.hasFlagged,
-            p.orderedFlagged || [],
-            p.serviceNames || [],
-            p.focusNow,
-            p.summaryIntro,
-            p.sentences
-          );
+          var q = buildDiagnosticBookingParams(p);
           var qs = q.toString();
           return qs ? GHL_BOOKING_BASE + "?" + qs : GHL_BOOKING_BASE;
         }
@@ -1524,6 +1688,60 @@
           if (el) el.setAttribute("hidden", "");
         }
 
+        function renderVendorStep() {
+          var optsHtml = VENDOR_TYPES.map(function(label, idx) {
+            var sel = vendorType === label ? " is-selected" : "";
+            return (
+              '<button type="button" class="quiz-problem quiz-vendor-choice' +
+              sel +
+              '" data-vendor-idx="' +
+              idx +
+              '">' +
+              '<span class="quiz-problem__circle" aria-hidden="true"></span>' +
+              '<span class="quiz-problem__text">' +
+              escapeHtml(label) +
+              "</span></button>"
+            );
+          }).join("");
+
+          mount.innerHTML =
+            '<div class="quiz-step-panel is-active">' +
+            '<p class="quiz-eyebrow">Your business</p>' +
+            '<h2 class="quiz-headline">What kind of <em>vendor are you?</em></h2>' +
+            '<p class="quiz-sub">This helps us tailor the diagnosis and recommendations to how your business actually books work.</p>' +
+            '<p class="quiz-instruction"><strong>Required.</strong> Pick the option that best describes your business to continue.</p>' +
+            '<div class="quiz-problems">' +
+            optsHtml +
+            "</div>" +
+            '<div class="quiz-actions">' +
+            '<div class="quiz-actions-spacer" aria-hidden="true"></div>' +
+            '<div class="quiz-actions-right">' +
+            '<button type="button" class="btn btn-primary quiz-next" id="quiz-next"' +
+            (!vendorType ? ' disabled aria-describedby="quiz-next-hint"' : "") +
+            ">Next</button></div>" +
+            (!vendorType
+              ? '<p class="quiz-next-hint" id="quiz-next-hint">Choose an option to continue.</p>'
+              : "") +
+            "</div></div>";
+
+          mount.querySelectorAll(".quiz-vendor-choice").forEach(function(btn) {
+            btn.addEventListener("click", function() {
+              var idx = parseInt(btn.getAttribute("data-vendor-idx"), 10);
+              vendorType = VENDOR_TYPES[idx];
+              renderStep();
+            });
+          });
+
+          document.getElementById("quiz-next").addEventListener("click", function() {
+            if (!vendorType) return;
+            currentStep++;
+            renderProgress();
+            renderStep();
+          });
+
+          renderProgress();
+        }
+
         function renderRevenueStep() {
           var optsHtml = REVENUE_BRACKETS.map(function(label, idx) {
             var sel = revenueBracket === label ? " is-selected" : "";
@@ -1545,7 +1763,7 @@
             '<p class="quiz-eyebrow">Your business</p>' +
             '<h2 class="quiz-headline">What is your average <em>monthly revenue?</em></h2>' +
             '<p class="quiz-sub">Rough average over the last 6 months. This helps me understand the stage you are at before we look at your diagnosis.</p>' +
-            '<p class="quiz-instruction"><strong>Required.</strong> Average over the last 6 months—pick the range that best describes your business to continue to your diagnosis.</p>' +
+            '<p class="quiz-instruction"><strong>Required.</strong> Average over the last 6 months—pick the range that best describes your business to continue.</p>' +
             '<div class="quiz-problems">' +
             optsHtml +
             "</div>" +
@@ -1554,7 +1772,7 @@
             '<div class="quiz-actions-right">' +
             '<button type="button" class="btn btn-primary quiz-next" id="quiz-next"' +
             (!revenueBracket ? ' disabled aria-describedby="quiz-next-hint"' : "") +
-            ">See my diagnosis</button></div>" +
+            ">Continue</button></div>" +
             (!revenueBracket
               ? '<p class="quiz-next-hint" id="quiz-next-hint">Choose a range to continue.</p>'
               : "") +
@@ -1576,22 +1794,27 @@
 
           document.getElementById("quiz-next").addEventListener("click", function() {
             if (!revenueBracket) return;
-            submitQuiz();
+            goToLeadForm();
           });
 
           renderProgress();
         }
 
         function renderStep() {
+          if (currentStep === VENDOR_STEP_INDEX) {
+            renderVendorStep();
+            return;
+          }
           if (currentStep === REVENUE_STEP_INDEX) {
             renderRevenueStep();
             return;
           }
 
-          var cat = QUIZ_CATEGORIES[currentStep];
+          var catIdx = currentStep - 1;
+          var cat = QUIZ_CATEGORIES[catIdx];
           var problemsHtml = cat.problems
             .map(function(text, idx) {
-              var sel = isProblemSelected(currentStep, idx);
+              var sel = isProblemSelected(catIdx, idx);
               return (
                 '<button type="button" class="quiz-problem' +
                 (sel ? " is-selected" : "") +
@@ -1606,7 +1829,7 @@
             })
             .join("");
 
-          var isLastCategory = currentStep === QUIZ_CATEGORIES.length - 1;
+          var isLastCategory = catIdx === QUIZ_CATEGORIES.length - 1;
           var btnLabel = "Next";
 
           mount.innerHTML =
@@ -1622,14 +1845,12 @@
             '<p class="quiz-sub">' +
             escapeHtml(cat.sub) +
             "</p>" +
-            '<p class="quiz-instruction">Select everything that applies on each step. To see your diagnosis, at least one answer needs to apply somewhere in the quiz.</p>' +
+            '<p class="quiz-instruction">Select everything that applies on each step. To see your results, at least one answer needs to apply somewhere in the quiz.</p>' +
             '<div class="quiz-problems">' +
             problemsHtml +
             "</div>" +
             '<div class="quiz-actions">' +
-            (currentStep > 0
-              ? '<button type="button" class="quiz-back" id="quiz-back">Back</button>'
-              : '<div class="quiz-actions-spacer" aria-hidden="true"></div>') +
+            '<button type="button" class="quiz-back" id="quiz-back">Back</button>' +
             '<div class="quiz-actions-right">' +
             '<button type="button" class="quiz-skip" id="quiz-none">None of these apply</button>' +
             '<button type="button" class="btn btn-primary quiz-next" id="quiz-next"' +
@@ -1647,41 +1868,34 @@
           mount.querySelectorAll(".quiz-problem").forEach(function(btn) {
             btn.addEventListener("click", function() {
               var idx = parseInt(btn.getAttribute("data-prob-idx"), 10);
-              toggleProblem(currentStep, idx);
+              toggleProblem(catIdx, idx);
             });
           });
 
-          var backBtn = document.getElementById("quiz-back");
-          if (backBtn) {
-            backBtn.addEventListener("click", function() {
-              if (currentStep > 0) {
-                currentStep--;
-                renderProgress();
-                renderStep();
-              }
-            });
-          }
+          document.getElementById("quiz-back").addEventListener("click", function() {
+            currentStep--;
+            renderProgress();
+            renderStep();
+          });
 
           document.getElementById("quiz-none").addEventListener("click", function() {
-            selections[currentStep] = [];
-            if (currentStep < QUIZ_CATEGORIES.length - 1) {
+            selections[catIdx] = [];
+            if (catIdx < QUIZ_CATEGORIES.length - 1) {
+              currentStep++;
+              renderProgress();
+              renderStep();
+            } else if (hasAnySelection()) {
               currentStep++;
               renderProgress();
               renderStep();
             } else {
-              if (hasAnySelection()) {
-                currentStep++;
-                renderProgress();
-                renderStep();
-              } else {
-                renderProgress();
-                renderStep();
-              }
+              renderProgress();
+              renderStep();
             }
           });
 
           document.getElementById("quiz-next").addEventListener("click", function() {
-            if (currentStep < QUIZ_CATEGORIES.length - 1) {
+            if (catIdx < QUIZ_CATEGORIES.length - 1) {
               currentStep++;
               renderProgress();
               renderStep();
@@ -1725,121 +1939,152 @@
           });
         }
 
-        function buildResult() {
-          if (!revenueBracket) {
-            showView("quiz");
-            currentStep = REVENUE_STEP_INDEX;
-            renderProgress();
-            renderStep();
-            return;
-          }
-          hideServicesBookingSection();
-          resetDiagnosticBookingIframe();
-          pendingBookingPayload = null;
-
+        /** Pure data — computes the diagnosis without touching the DOM. */
+        function computeDiagnosis() {
           var flagged = getFlaggedCategoryIndices();
-          var headlineEl = document.getElementById("result-headline");
-          var summaryBox = document.getElementById("result-summary-box");
-          var pillsEl = document.getElementById("result-pills");
-          var servicesKicker = document.getElementById("result-services-kicker");
-          var bookingCopy = document.getElementById("result-booking-copy");
-          var ctaBtn = document.getElementById("result-cta");
-          var ctaNote = document.getElementById("result-cta-note");
-          var bookingLede = document.getElementById("services-booking-lede");
 
           if (flagged.length === 0) {
-            headlineEl.textContent = "Looks like things are running well.";
-            summaryBox.innerHTML =
-              "<p>You did not flag any major problems across the six areas. That puts you in a good position. The conversation we would want to have with you is about what to strengthen next and where the biggest growth opportunity is sitting right now.</p>";
-            pillsEl.innerHTML = "";
-            if (servicesKicker) servicesKicker.setAttribute("hidden", "");
-            bookingCopy.textContent =
-              "Ready to talk it through? Click below and the calendar will open on this page with your revenue range on the booking link.";
-            ctaBtn.textContent = "BOOK A CONSULTATION";
-            ctaBtn.href = "/contact";
-            ctaNote.textContent = "30 minutes. No pitch. Just an honest conversation.";
-            pendingBookingPayload = { hasFlagged: false };
-            if (bookingLede) {
-              bookingLede.textContent =
-                "Choose a time below.";
-            }
-            return;
+            return {
+              hasFlagged: false,
+              summary: "No major bottlenecks flagged across the areas we covered."
+            };
           }
 
-          headlineEl.innerHTML =
-            'Here is what we think <em>you actually need.</em>';
-
           var orderedFlagged = getOrderedFlaggedIndices(flagged);
-
           var sentences = orderedFlagged.map(function(idx) {
             var key = QUIZ_CATEGORIES[idx].serviceKey;
             return DIAGNOSIS_BY_SERVICE[key];
           });
-
           var serviceNames = orderedFlagged.map(function(idx) {
             return QUIZ_CATEGORIES[idx].serviceKey;
           });
-
           var focusNow = serviceNames.slice(0, Math.min(2, serviceNames.length));
           var summaryIntro =
             flagged.length === 1
               ? "You have one clear bottleneck. Start here first."
               : "You have multiple connected bottlenecks. Start with the highest-impact areas first.";
+          var problemsText = buildCurrentBusinessProblemsText(orderedFlagged);
 
-          var details = orderedFlagged
-            .slice(0, Math.min(3, orderedFlagged.length))
-            .map(function(idx) {
-              var key = QUIZ_CATEGORIES[idx].serviceKey;
-              return "<li><strong>" + escapeHtml(key) + ":</strong> " + escapeHtml(DIAGNOSIS_BY_SERVICE[key]) + "</li>";
-            })
-            .join("");
-
-          summaryBox.innerHTML =
-            "<p>" + escapeHtml(summaryIntro) + "</p>" +
-            "<p><strong>Focus now:</strong> " + escapeHtml(formatServiceList(focusNow)) + ".</p>" +
-            "<ul class=\"result-summary-list\">" + details + "</ul>";
-          if (servicesKicker) servicesKicker.removeAttribute("hidden");
-
-          pillsEl.innerHTML = orderedFlagged
-            .map(function(idx) {
-              var name = QUIZ_CATEGORIES[idx].serviceKey;
-              return '<span class="result-pill">' + escapeHtml(name) + "</span>";
-            })
-            .join("");
-
-          bookingCopy.textContent =
-            "You now know where to focus. The next step is a 30-minute call where we map out exactly what this looks like for your business, what it costs, and how fast you can expect to see results.";
-          ctaBtn.textContent = "BOOK A CONSULTATION";
-          ctaBtn.href = "/contact";
-          ctaNote.textContent = "";
-          pendingBookingPayload = {
+          return {
             hasFlagged: true,
             orderedFlagged: orderedFlagged,
             serviceNames: serviceNames,
             focusNow: focusNow,
             summaryIntro: summaryIntro,
-            sentences: sentences
+            summary: summaryIntro + " Focus now: " + formatServiceList(focusNow) + ".",
+            sentences: sentences,
+            problemsText: problemsText
           };
-          if (bookingLede) {
-            bookingLede.textContent =
-              "Choose a time below.";
-          }
         }
 
-        function submitQuiz() {
+        function goToLeadForm() {
           if (currentStep !== REVENUE_STEP_INDEX || !revenueBracket) return;
+          showView("leadform");
+          var firstInput = document.getElementById("lead-first-name");
+          if (firstInput) window.setTimeout(function() { firstInput.focus(); }, 50);
           var wrap = document.querySelector(".quiz-multistep-wrap");
-          showView("loading");
           if (wrap) {
             window.scrollTo({ top: wrap.offsetTop, behavior: "smooth" });
           }
-          window.setTimeout(function() {
-            buildResult();
-            showView("result");
-            if (resultContainer) {
-              window.scrollTo({ top: resultContainer.offsetTop, behavior: "smooth" });
-            }
-          }, 2800);
+        }
+
+        function renderConfirmation() {
+          var headlineEl = document.getElementById("result-headline");
+          var summaryBox = document.getElementById("result-summary-box");
+          var bookingCopy = document.getElementById("result-booking-copy");
+          var ctaBtn = document.getElementById("result-cta");
+          var ctaNote = document.getElementById("result-cta-note");
+          var bookingLede = document.getElementById("services-booking-lede");
+          var lead = lastSubmittedLead || {};
+
+          headlineEl.textContent = "Check your inbox.";
+          summaryBox.innerHTML =
+            "<p>We're putting your results together based on what you told us and sending them to <strong>" +
+            escapeHtml(lead.email || "your inbox") +
+            "</strong>. They should land within a few minutes — take a peek, and check spam just in case.</p>";
+
+          bookingCopy.textContent =
+            "Don't want to wait? Grab a spot on the calendar and we'll walk through your results together on a free strategy call.";
+          ctaBtn.textContent = "BOOK A FREE STRATEGY CALL";
+          ctaBtn.href = "#booking";
+          ctaNote.textContent = "30 minutes. No pitch. Just an honest conversation.";
+          if (bookingLede) {
+            bookingLede.textContent = "Choose a time below.";
+          }
+        }
+
+        function setLeadFormSubmitting(isSubmitting) {
+          var btn = document.getElementById("leadform-submit");
+          if (!btn) return;
+          btn.disabled = isSubmitting;
+          btn.textContent = isSubmitting ? "Sending…" : "Get my results";
+        }
+
+        function handleLeadFormSubmit(e) {
+          e.preventDefault();
+          var form = e.target;
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          var firstName = document.getElementById("lead-first-name").value.trim();
+          var email = document.getElementById("lead-email").value.trim();
+          var phone = document.getElementById("lead-phone").value.trim();
+          var consent = document.getElementById("lead-consent").checked;
+
+          var diagnosis = computeDiagnosis();
+          pendingBookingPayload = diagnosis;
+          lastSubmittedLead = { firstName: firstName, email: email, phone: phone };
+
+          var payload = {
+            firstName: firstName,
+            email: email,
+            phone: phone,
+            consent: consent,
+            vendorType: vendorType,
+            avgMonthlyRevenue: revenueBracket,
+            recommendedServices: diagnosis.hasFlagged ? diagnosis.serviceNames : [],
+            currentBusinessProblems: diagnosis.hasFlagged ? diagnosis.problemsText : "",
+            summary: diagnosis.summary,
+            submittedAt: new Date().toISOString(),
+            pageUrl: window.location.href
+          };
+
+          setLeadFormSubmitting(true);
+          showView("loading");
+          var wrap = document.querySelector(".quiz-multistep-wrap");
+          if (wrap) {
+            window.scrollTo({ top: wrap.offsetTop, behavior: "smooth" });
+          }
+
+          sendDiagnosticWebhook(payload).then(function() {
+            window.setTimeout(function() {
+              setLeadFormSubmitting(false);
+              hideServicesBookingSection();
+              resetDiagnosticBookingIframe();
+              renderConfirmation();
+              showView("result");
+              if (resultContainer) {
+                window.scrollTo({ top: resultContainer.offsetTop, behavior: "smooth" });
+              }
+            }, 1400);
+          });
+        }
+
+        var leadForm = document.getElementById("diagnostic-lead-form");
+        if (leadForm) {
+          leadForm.addEventListener("submit", handleLeadFormSubmit);
+        }
+
+        var leadformBackBtn = document.getElementById("leadform-back");
+        if (leadformBackBtn) {
+          leadformBackBtn.addEventListener("click", function() {
+            currentStep = REVENUE_STEP_INDEX;
+            showView("quiz");
+            renderProgress();
+            renderStep();
+          });
         }
 
         var restartBtn = document.getElementById("diagnostic-restart");

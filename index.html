@@ -2045,6 +2045,7 @@
             vendorType: vendorType,
             avgMonthlyRevenue: revenueBracket,
             recommendedServices: diagnosis.hasFlagged ? diagnosis.serviceNames : [],
+            recommendedServicesText: diagnosis.hasFlagged ? formatServiceList(diagnosis.serviceNames) : "None flagged",
             currentBusinessProblems: diagnosis.hasFlagged ? diagnosis.problemsText : "",
             summary: diagnosis.summary,
             submittedAt: new Date().toISOString(),

@@ -1577,44 +1577,54 @@
         var GHL_BOOKING_BASE = "https://api.leadconnectorhq.com/widget/booking/eCt4RbT1GTF0DirkTzNL";
 
         /**
-         * GoHighLevel lead capture — connect this once so diagnostic
-         * submissions are recorded in your CRM and trigger a results email:
+         * Two independent integrations fire on lead-form submit:
          *
-         * 1. In GHL: Automation -> Workflows -> Create Workflow -> start blank.
-         * 2. Add Trigger -> "Inbound Webhook". Save it, then copy the webhook
-         *    URL it generates (looks like
-         *    https://services.leadconnectorhq.com/hooks/XXXXXXXXXXXXXXXXXXXXXX).
-         * 3. Paste that URL as the value of DIAGNOSTIC_WEBHOOK_URL below.
-         * 4. In the same workflow add a "Create/Update Contact" action that
-         *    maps firstName / email / phone from the webhook payload, then
-         *    add a "Send Email" action that emails the lead their results —
-         *    use these payload fields as merge data:
-         *      vendorType               e.g. "Photographer / Videographer"
-         *      avgMonthlyRevenue        e.g. "$10,000 – $25,000"
-         *      recommendedServices      array of service names, highest priority first
-         *      currentBusinessProblems  plain-text list, "Service: problem" per line
-         *      summary                  one-line takeaway for the top of the email
-         * Until DIAGNOSTIC_WEBHOOK_URL is set below, the page still shows the
-         * "check your inbox" confirmation, but nothing is actually sent or
-         * recorded anywhere.
+         * 1. GHL_WEBHOOK_URL — records the lead as a contact in your CRM.
+         *    Already set up: In GHL, Automation -> Workflows -> the workflow
+         *    with the "Inbound Webhook" trigger -> add a "Create/Update
+         *    Contact" action mapping firstName / email / phone from the
+         *    webhook payload. You do NOT need a "Send Email" action there —
+         *    that's handled by RESULTS_EMAIL_ENDPOINT below instead.
+         *
+         * 2. RESULTS_EMAIL_ENDPOINT — actually sends the "check your inbox"
+         *    results email, via a small Cloudflare Worker that calls Resend.
+         *    Set this to that Worker's URL once it's deployed (see
+         *    diagnostic-email-worker.js for the Worker code + deploy steps).
+         *    Until it's set, the page still shows the confirmation screen,
+         *    but no email goes out.
+         *
+         * Both receive the same JSON payload (see handleLeadFormSubmit
+         * below): firstName, email, phone, consent, vendorType,
+         * avgMonthlyRevenue, recommendedServices (array),
+         * recommendedServicesText (human-readable string),
+         * currentBusinessProblems (plain text, "Service: problem" per
+         * line), summary, submittedAt, pageUrl.
          */
-        var DIAGNOSTIC_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/xfYy1Q5OWD60XgNpxwDE/webhook-trigger/9efdbef8-def2-4031-8e2a-b4b71b424530";
+        var GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/xfYy1Q5OWD60XgNpxwDE/webhook-trigger/9efdbef8-def2-4031-8e2a-b4b71b424530";
+        var RESULTS_EMAIL_ENDPOINT = "";
 
-        function sendDiagnosticWebhook(payload) {
-          if (!DIAGNOSTIC_WEBHOOK_URL) {
+        function postJson(url, payload, label) {
+          if (!url) {
             console.warn(
-              "Galfer Collective diagnostic: DIAGNOSTIC_WEBHOOK_URL is not set, so this submission was not sent to GHL.",
+              "Galfer Collective diagnostic: " + label + " is not set, so this submission was not sent.",
               payload
             );
             return Promise.resolve();
           }
-          return fetch(DIAGNOSTIC_WEBHOOK_URL, {
+          return fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           }).catch(function(err) {
-            console.error("Galfer Collective diagnostic: webhook submission failed", err);
+            console.error("Galfer Collective diagnostic: " + label + " submission failed", err);
           });
+        }
+
+        function sendDiagnosticWebhook(payload) {
+          return Promise.all([
+            postJson(GHL_WEBHOOK_URL, payload, "GHL_WEBHOOK_URL"),
+            postJson(RESULTS_EMAIL_ENDPOINT, payload, "RESULTS_EMAIL_ENDPOINT")
+          ]);
         }
 
         function buildDiagnosticBookingParams(diagnosis) {

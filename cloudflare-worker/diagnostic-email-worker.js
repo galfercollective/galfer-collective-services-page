@@ -41,6 +41,7 @@
 
 const ALLOWED_ORIGIN = "https://inquire.galfercollective.com";
 const BOOKING_URL = "https://www.galfercollective.com/contact";
+const CONTACT_EMAIL = "zyrene@galfercollective.com";
 
 /**
  * Per-service email copy: an action framed around what to DO (not the
@@ -104,14 +105,16 @@ function buildLeadEmailHtml(data) {
 
   var recommendationsHtml = "";
   var mentionedServices = [];
+  var num = 0;
   services.slice(0, 3).forEach(function (name) {
     var copy = SERVICE_COPY[name];
     if (!copy) return;
+    num++;
     mentionedServices.push(name);
     recommendationsHtml +=
       '<div style="margin: 0 0 20px;">' +
-      '<p style="margin: 0 0 4px; font-weight: 600; color: #0f1328;">' + escapeHtml(copy.action) + "</p>" +
-      '<p style="margin: 0; color: #444;">' + escapeHtml(copy.value) + "</p>" +
+      '<p style="margin: 0 0 4px; font-weight: 600; color: #0f1328;">' + num + ". " + escapeHtml(copy.action) + "</p>" +
+      '<p style="margin: 0 0 0 20px; color: #444;">' + escapeHtml(copy.value) + "</p>" +
       "</div>";
   });
 
@@ -120,7 +123,7 @@ function buildLeadEmailHtml(data) {
   if (!recommendationsHtml) {
     intro =
       "<p>Hey " + firstName + ",</p>" +
-      "<p>Based on what you told us, you didn't flag any major bottlenecks across the areas we covered &mdash; that's a good sign. The more useful conversation at this point is about what to strengthen next and where your biggest growth opportunity actually is.</p>";
+      "<p>Based on what you told us, you didn't flag any major bottlenecks across the areas we covered. That's a good sign. The more useful conversation at this point is about what to strengthen next and where your biggest growth opportunity actually is.</p>";
     closing = "";
   } else {
     intro =
@@ -128,17 +131,18 @@ function buildLeadEmailHtml(data) {
       "<p>Based on what you told us about your " + vendorType + " business, here's what we'd focus on first:</p>";
     closing =
       mentionedServices.length
-        ? '<p style="margin-top:24px; color:#444;">This lines up with our ' + escapeHtml(formatList(mentionedServices)) + " work &mdash; happy to walk through exactly what it would look like for your business.</p>"
+        ? '<p style="margin-top:24px; color:#444;">This lines up with our ' + escapeHtml(formatList(mentionedServices)) + " work. Happy to walk through exactly what it would look like for your business.</p>"
         : "";
   }
 
   return (
-    '<div style="font-family: Inter, Arial, sans-serif; color: #0f1328; max-width: 560px; margin: 0 auto; line-height: 1.6;">' +
+    '<div style="font-family: Inter, Arial, sans-serif; font-size: 17px; color: #0f1328; max-width: 560px; margin: 0 auto; line-height: 1.6;">' +
     intro +
     recommendationsHtml +
     closing +
     "<p>If you'd like to talk it through, you're welcome to book a free strategy call:</p>" +
     '<p><a href="' + BOOKING_URL + '" style="display:inline-block;background:#454bdd;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:600;">Book your free strategy call</a></p>' +
+    '<p>Not ready for a call yet? Feel free to just email us at <a href="mailto:' + CONTACT_EMAIL + '" style="color:#454bdd;">' + CONTACT_EMAIL + "</a>.</p>" +
     "<p>Talk soon,<br/>Galfer Collective</p>" +
     "</div>"
   );
@@ -161,8 +165,8 @@ function buildInternalNotificationHtml(data) {
   var problems = data.currentBusinessProblems ? nl2br(data.currentBusinessProblems) : "(none flagged)";
 
   return (
-    '<div style="font-family: Inter, Arial, sans-serif; color: #0f1328; max-width: 600px; margin: 0 auto; line-height: 1.6;">' +
-    "<p style=\"font-size:16px;\"><strong>New diagnostic lead: " + firstName + "</strong></p>" +
+    '<div style="font-family: Inter, Arial, sans-serif; font-size: 17px; color: #0f1328; max-width: 600px; margin: 0 auto; line-height: 1.6;">' +
+    "<p style=\"font-size:18px;\"><strong>New diagnostic lead: " + firstName + "</strong></p>" +
     "<table style=\"border-collapse: collapse; width: 100%; margin-bottom: 16px;\">" +
     "<tr><td style=\"padding:4px 8px 4px 0; color:#666; white-space:nowrap;\">Email</td><td style=\"padding:4px 0;\"><a href=\"mailto:" + email + "\">" + email + "</a></td></tr>" +
     "<tr><td style=\"padding:4px 8px 4px 0; color:#666; white-space:nowrap;\">Phone</td><td style=\"padding:4px 0;\"><strong>" + phone + "</strong></td></tr>" +

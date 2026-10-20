@@ -100,7 +100,6 @@ function nl2br(s) {
 
 function buildLeadEmailHtml(data) {
   var firstName = escapeHtml(data.firstName || "there");
-  var vendorType = escapeHtml(data.vendorType || "your");
   var services = Array.isArray(data.recommendedServices) ? data.recommendedServices : [];
 
   var recommendationsHtml = "";
@@ -128,7 +127,7 @@ function buildLeadEmailHtml(data) {
   } else {
     intro =
       "<p>Hey " + firstName + ",</p>" +
-      "<p>Based on what you told us about your " + vendorType + " business, here's what we'd focus on first:</p>";
+      "<p>Based on what you told us, here's what we'd focus on first:</p>";
     closing =
       mentionedServices.length
         ? '<p style="margin-top:24px; color:#444;">This lines up with our ' + escapeHtml(formatList(mentionedServices)) + " work. Happy to walk through exactly what it would look like for your business.</p>"

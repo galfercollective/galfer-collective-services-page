@@ -60,29 +60,29 @@ const CONTACT_EMAIL = "zyrene@galfercollective.com";
  * Generic, vendor-agnostic fallback: used for "Other" and for any vendor
  * type not covered in SERVICE_COPY_BY_VENDOR below. An action framed around
  * what to DO (not the service name as a headline), plus why it's worth
- * doing — kept honest ("typically", "usually") rather than overpromising
+ * doing, kept honest ("typically", "usually") rather than overpromising
  * specific numbers.
  */
 const SERVICE_COPY = {
   "Paid Ads (Meta)": {
-    action: "Rebuild your ad campaigns around what actually leads to bookings, not just clicks.",
-    value: "This usually means you stop burning budget on ads that attract lookers instead of bookers, and get back the few hours a week that go into tweaking campaigns that weren't converting.",
+    action: "Build the right funnel, ad creative, and targeting strategy around your actual clients, whether that's couples, people planning a seasonal shoot, family sessions, or whatever else fits your business, so your calendar fills up months in advance instead of just chasing views and clicks.",
+    value: "This usually means fewer dollars spent on ads that get attention but no real inquiries, and a pipeline of the right people booking ahead of time instead of a calendar you're scrambling to fill.",
   },
   "Social Media Management": {
-    action: "Put your content on a consistent, professional system instead of posting whenever you remember to.",
-    value: "This typically frees up several hours a week that would otherwise go into planning, shooting, and posting, while actually turning your feed into something that brings in inquiries.",
+    action: "Put your content on a consistent, professional system, with a real strategy behind what you post and how your business shows up, while also connecting with other business owners and potential clients through genuine community engagement.",
+    value: "This typically turns your social presence into something that brings in inquiries and referral partners, not just likes from people who were never going to book.",
   },
   "Email Marketing & Automation": {
-    action: "Set up automatic follow-up so no inquiry goes quiet, even when you're on-site shooting or working an event.",
-    value: "Vendors doing this usually recover bookings they would have otherwise lost to silence, without spending hours a week manually chasing leads.",
+    action: "Set up both automatic follow-up, so a ready-to-book lead never goes quiet just because your email got buried, and nurture sequences for people who are still canvassing their options, so you're the one they remember once they're ready to book.",
+    value: "This usually means you stop losing bookings to silence, and you stay top of mind with leads who weren't ready yet instead of losing them to whoever followed up last.",
   },
   "Web Design & Development": {
-    action: "Rebuild your site so people can see your pricing, packages, and availability without having to message you first.",
-    value: "This cuts down the back-and-forth of answering the same questions over DM or phone, and stops potential clients from leaving before they ever reach out.",
+    action: "Build a site that's both good-looking and actually built to convert, since a pretty website and a conversion-optimized website are two different things, and we make sure yours is both.",
+    value: "This means visitors don't just admire your site, they actually reach out, instead of leaving because the design looked nice but never gave them a clear next step.",
   },
   "Review & Reputation Management": {
-    action: "Put a system in place to consistently generate and respond to reviews.",
-    value: "A strong review profile does a lot of the convincing before anyone gets you on a call, which shortens the sales conversation and closes leads faster.",
+    action: "Set up an automatic system that requests reviews after every event and handles replies for you, so a steady stream of 5-star reviews builds in the background.",
+    value: "This means your reputation keeps building itself while you focus on the events already on your calendar, instead of chasing reviews manually or leaving them unanswered.",
   },
 };
 
@@ -94,156 +94,156 @@ const SERVICE_COPY = {
 const SERVICE_COPY_BY_VENDOR = {
   "Photographer / Videographer": {
     "Paid Ads (Meta)": {
-      action: "Run ads built around your actual photo and video work, aimed at people actively planning an event, not just anyone scrolling.",
-      value: "This usually means fewer clicks from people just looking, and more inquiries from couples and planners who are already further along and ready to book.",
+      action: "Build the right funnel, ad creative, and targeting strategy around your actual work, whether that's couples, people planning a seasonal shoot, or family sessions, so your calendar fills up months in advance instead of just chasing views and clicks.",
+      value: "This usually means fewer dollars spent on ads that get attention but no real inquiries, and more of the right couples and families booking ahead of time.",
     },
     "Social Media Management": {
-      action: "Put your best shoots and behind-the-scenes clips on a schedule instead of posting whenever you get around to it.",
-      value: "This typically keeps your feed looking active and current, which matters a lot to people comparing photographers before they ever reach out.",
+      action: "Put your best shoots and behind-the-scenes clips on a consistent, professional system, with a real strategy behind what you post, while also connecting with planners, venues, and other vendors who can send you referrals.",
+      value: "This typically turns your feed into something that brings in inquiries and referral partners, not just likes from people who were never going to book.",
     },
     "Email Marketing & Automation": {
-      action: "Set up automatic follow-up so questions about your packages and availability don't go cold while you're out shooting.",
-      value: "Vendors doing this usually book clients who would have otherwise gone with whoever replied first.",
+      action: "Set up both automatic follow-up, so a ready-to-book inquiry never goes cold just because you were out shooting, and nurture sequences for people still comparing photographers, so you're the one they remember once they're ready.",
+      value: "This usually means you stop losing bookings to silence, and you stay top of mind with people who weren't ready yet instead of losing them to whoever followed up last.",
     },
     "Web Design & Development": {
-      action: "Rebuild your site so your galleries load fast and your pricing and availability are easy to find.",
-      value: "This cuts down the back-and-forth of people messaging just to ask what you charge, and stops slow-loading photos from costing you the booking.",
+      action: "Build a site where your galleries are both beautiful and actually built to convert, since a pretty gallery and a site that turns visitors into inquiries are two different things, and we make sure yours is both.",
+      value: "This means people don't just admire your photos, they actually reach out, instead of leaving because the site looked nice but never gave them a clear next step.",
     },
     "Review & Reputation Management": {
-      action: "Put a system in place to collect reviews right after each event, while the experience is still fresh.",
-      value: "A strong set of reviews does a lot of the convincing before anyone messages you, since most people check reviews before booking a photographer.",
+      action: "Set up an automatic system that requests reviews after every event and handles replies for you, so a steady stream of 5-star reviews builds without you having to think about it.",
+      value: "This means your reputation keeps building itself in the background while you focus on the events already on your calendar.",
     },
   },
   "DJ / Live Entertainment": {
     "Paid Ads (Meta)": {
-      action: "Run ads that show your actual energy on the mic or behind the decks, aimed at people planning an event, not just anyone scrolling.",
-      value: "This usually means fewer clicks from people who were never going to book, and more inquiries from people who already like your vibe.",
+      action: "Build the right funnel, ad creative, and targeting strategy around couples planning their wedding, corporate clients, or private parties, so your calendar fills up months in advance instead of just chasing views and clicks.",
+      value: "This usually means fewer dollars spent on ads that get attention but no real inquiries, and more of the right bookings locked in ahead of time.",
     },
     "Social Media Management": {
-      action: "Post real clips from real events on a consistent schedule instead of only when you remember to.",
-      value: "This typically keeps you visible to planners and couples comparing entertainment options months before their date.",
+      action: "Post real clips from real events on a consistent, professional system, with a real strategy behind what you post, while also connecting with planners, venues, and other vendors who can send you referrals.",
+      value: "This typically keeps you visible to the people comparing entertainment options, and turns your page into something that brings in referrals, not just likes.",
     },
     "Email Marketing & Automation": {
-      action: "Set up automatic follow-up so questions about your availability or packages don't go quiet before you get back to them.",
-      value: "Vendors doing this usually recover bookings from people who were ready, but never heard back in time.",
+      action: "Set up both automatic follow-up, so a ready-to-book inquiry doesn't go quiet before you get back to them, and nurture sequences for people still comparing entertainment options, so you're the one they remember once they're ready.",
+      value: "This usually means you stop losing bookings to silence, and you stay top of mind with people who weren't ready yet instead of losing them to whoever followed up last.",
     },
     "Web Design & Development": {
-      action: "Rebuild your site so people can see your setup, hear a sample, and check your availability without messaging first.",
+      action: "Build a site where people can see your setup and sound and actually book, since a pretty site and a site built to convert are two different things, and we make sure yours is both.",
       value: "This cuts down the back-and-forth of explaining your packages over DM, and stops people from leaving before they ever reach out.",
     },
     "Review & Reputation Management": {
-      action: "Put a system in place to ask for reviews right after the event, while people are still excited.",
-      value: "A strong review profile reassures planners and couples who have never heard you perform live before they book.",
+      action: "Set up an automatic system that requests reviews after every event and handles replies for you, so a steady stream of 5-star reviews builds without you having to think about it.",
+      value: "This means your reputation keeps building itself in the background while you focus on the events already on your calendar.",
     },
   },
   "Caterer": {
     "Paid Ads (Meta)": {
-      action: "Run ads built around your actual menu and plating, aimed at people planning an event, not just anyone hungry.",
-      value: "This usually means fewer clicks from people who just like food photos, and more inquiries from people actually planning a tasting.",
+      action: "Build the right funnel, ad creative, and targeting strategy around couples planning their wedding, corporate clients, or private events, so your calendar fills up months in advance instead of just chasing views and clicks.",
+      value: "This usually means fewer dollars spent on ads that get attention but no real quote requests, and more of the right tastings booked ahead of time.",
     },
     "Social Media Management": {
-      action: "Post your dishes and event setups on a consistent schedule instead of only when there's a free moment.",
-      value: "This typically keeps your food looking current and appealing to people comparing caterers before they reach out.",
+      action: "Post your dishes and event setups on a consistent, professional system, with a real strategy behind what you post, while also connecting with planners, venues, and other vendors who can send you referrals.",
+      value: "This typically keeps your food looking current to people comparing caterers, and turns your page into something that brings in referrals, not just likes.",
     },
     "Email Marketing & Automation": {
-      action: "Set up automatic follow-up so quote requests and tasting inquiries don't go cold while you're prepping for an event.",
-      value: "Vendors doing this usually recover bookings that would have gone to whoever responded first.",
+      action: "Set up both automatic follow-up, so a quote request doesn't go cold while you're prepping for an event, and nurture sequences for people still comparing caterers, so you're the one they remember once they're ready.",
+      value: "This usually means you stop losing bookings to silence, and you stay top of mind with people who weren't ready yet instead of losing them to whoever followed up last.",
     },
     "Web Design & Development": {
-      action: "Rebuild your site so your menus, packages, and minimums are easy to find without a phone call.",
+      action: "Build a site where your menus and packages are both easy to find and actually built to convert, since a pretty site and a site that turns visitors into inquiries are two different things, and we make sure yours is both.",
       value: "This cuts down the back-and-forth of answering the same pricing questions, and stops people from leaving before they inquire.",
     },
     "Review & Reputation Management": {
-      action: "Put a system in place to ask for reviews after the event, while the food and service are still top of mind.",
-      value: "A strong review profile builds trust before anyone tastes a single bite, which matters since catering is a big investment for most clients.",
+      action: "Set up an automatic system that requests reviews after every event and handles replies for you, so a steady stream of 5-star reviews builds without you having to think about it.",
+      value: "This means your reputation keeps building itself in the background while you focus on the events already on your calendar.",
     },
   },
   "Venue": {
     "Paid Ads (Meta)": {
-      action: "Run ads that show your actual space and setups, aimed at people actively touring venues for their date, not just anyone browsing.",
-      value: "This usually means fewer clicks from people just admiring photos, and more tour requests from people seriously considering your venue.",
+      action: "Build the right funnel, ad creative, and targeting strategy around couples touring for their wedding, corporate clients, or social celebrations, so your calendar fills up months in advance instead of just chasing views and clicks.",
+      value: "This usually means fewer dollars spent on ads that get attention but no real tour requests, and more of the right dates booked ahead of time.",
     },
     "Social Media Management": {
-      action: "Post real setups and events on a consistent schedule instead of only when you remember to.",
-      value: "This typically keeps your space top of mind for planners and couples comparing venues over several months.",
+      action: "Post real setups and events on a consistent, professional system, with a real strategy behind what you post, while also connecting with planners and vendors who bring clients to your space.",
+      value: "This typically keeps your space top of mind for people comparing venues, and turns your page into something that brings in referrals, not just likes.",
     },
     "Email Marketing & Automation": {
-      action: "Set up automatic follow-up so tour requests and date inquiries don't go quiet while you're hosting an event.",
-      value: "Vendors doing this usually fill quiet dates that would have otherwise gone unbooked.",
+      action: "Set up both automatic follow-up, so a tour request doesn't go quiet while you're hosting an event, and nurture sequences for people still comparing venues, so you're the one they remember once they're ready.",
+      value: "This usually means you stop losing bookings to silence, and you fill quiet dates instead of losing them to whoever followed up last.",
     },
     "Web Design & Development": {
-      action: "Rebuild your site so capacity, pricing, and open dates are easy to find without a phone call.",
+      action: "Build a site where your capacity, pricing, and open dates are both easy to find and actually built to convert, since a pretty site and a site that turns visitors into inquiries are two different things, and we make sure yours is both.",
       value: "This cuts down the back-and-forth of answering the same availability questions, and stops people from leaving before they request a tour.",
     },
     "Review & Reputation Management": {
-      action: "Put a system in place to ask for reviews after every event held at your venue.",
-      value: "A strong review profile reassures planners who are choosing between several venues before they ever reach out.",
+      action: "Set up an automatic system that requests reviews after every event and handles replies for you, so a steady stream of 5-star reviews builds without you having to think about it.",
+      value: "This means your reputation keeps building itself in the background while you focus on the events already on your calendar.",
     },
   },
   "Event Planner / Coordinator": {
     "Paid Ads (Meta)": {
-      action: "Run ads built around real events you've planned, aimed at people actively planning their own, not just anyone browsing inspiration.",
-      value: "This usually means fewer clicks from people just window shopping, and more inquiries from people ready to hire a planner.",
+      action: "Build the right funnel, ad creative, and targeting strategy around couples planning a full-service wedding, corporate clients, or social event hosts, so your calendar fills up months in advance instead of just chasing views and clicks.",
+      value: "This usually means fewer dollars spent on ads that get attention but no real consultation requests, and more of the right clients booking ahead of time.",
     },
     "Social Media Management": {
-      action: "Post real events and behind-the-scenes planning on a consistent schedule instead of only when you remember to.",
-      value: "This typically builds the kind of trust that gets people comfortable handing over their whole event to you.",
+      action: "Post real events and behind-the-scenes planning on a consistent, professional system, with a real strategy behind what you post, while also connecting with venues, vendors, and past clients who can send you referrals.",
+      value: "This typically builds the kind of trust that gets people comfortable handing over their event, and turns your page into something that brings in referrals, not just likes.",
     },
     "Email Marketing & Automation": {
-      action: "Set up automatic follow-up so consultation requests don't go cold while you're managing an event.",
-      value: "Vendors doing this usually book clients who would have otherwise gone with whoever replied first.",
+      action: "Set up both automatic follow-up, so a consultation request doesn't go cold while you're managing an event, and nurture sequences for people still comparing planners, so you're the one they remember once they're ready.",
+      value: "This usually means you stop losing bookings to silence, and you stay top of mind with people who weren't ready yet instead of losing them to whoever followed up last.",
     },
     "Web Design & Development": {
-      action: "Rebuild your site so your process, packages, and past events are easy to find without a call.",
+      action: "Build a site where your process, packages, and past events are both easy to find and actually built to convert, since a pretty site and a site that turns visitors into inquiries are two different things, and we make sure yours is both.",
       value: "This cuts down the back-and-forth of explaining what you do, and stops people from leaving before they ever reach out.",
     },
     "Review & Reputation Management": {
-      action: "Put a system in place to ask for reviews once the event wraps, while clients are still grateful.",
-      value: "A strong review profile does a lot of the convincing before anyone trusts you with their event.",
+      action: "Set up an automatic system that requests reviews once each event wraps and handles replies for you, so a steady stream of 5-star reviews builds without you having to think about it.",
+      value: "This means your reputation keeps building itself in the background while you focus on the events already on your calendar.",
     },
   },
   "Florist / Decor": {
     "Paid Ads (Meta)": {
-      action: "Run ads built around your actual arrangements and installations, aimed at people planning an event, not just anyone who likes flowers.",
-      value: "This usually means fewer clicks from casual scrollers, and more inquiries from people ready to book a consultation.",
+      action: "Build the right funnel, ad creative, and targeting strategy around couples planning their wedding, corporate clients, or seasonal arrangements, so your calendar fills up months in advance instead of just chasing views and clicks.",
+      value: "This usually means fewer dollars spent on ads that get attention but no real consultation requests, and more of the right bookings locked in ahead of time.",
     },
     "Social Media Management": {
-      action: "Post your designs on a consistent schedule instead of only when you have time after an event.",
-      value: "This typically keeps your work visible to people comparing florists months before their date.",
+      action: "Post your designs on a consistent, professional system, with a real strategy behind what you post, while also connecting with planners, venues, and other vendors who can send you referrals.",
+      value: "This typically keeps your work visible to people comparing florists, and turns your page into something that brings in referrals, not just likes.",
     },
     "Email Marketing & Automation": {
-      action: "Set up automatic follow-up so quote requests don't go quiet while you're prepping for an event.",
-      value: "Vendors doing this usually recover bookings that would have gone to whoever responded first.",
+      action: "Set up both automatic follow-up, so a quote request doesn't go quiet while you're prepping for an event, and nurture sequences for people still comparing florists, so you're the one they remember once they're ready.",
+      value: "This usually means you stop losing bookings to silence, and you stay top of mind with people who weren't ready yet instead of losing them to whoever followed up last.",
     },
     "Web Design & Development": {
-      action: "Rebuild your site so your packages and starting prices are easy to find without a phone call.",
+      action: "Build a site where your designs and starting prices are both easy to find and actually built to convert, since a pretty site and a site that turns visitors into inquiries are two different things, and we make sure yours is both.",
       value: "This cuts down the back-and-forth of answering the same pricing questions, and stops people from leaving before they inquire.",
     },
     "Review & Reputation Management": {
-      action: "Put a system in place to ask for reviews after the event, once everyone has seen the final arrangements.",
-      value: "A strong review profile builds trust before anyone sees your work in person.",
+      action: "Set up an automatic system that requests reviews after every event and handles replies for you, so a steady stream of 5-star reviews builds without you having to think about it.",
+      value: "This means your reputation keeps building itself in the background while you focus on the events already on your calendar.",
     },
   },
   "Rentals & Equipment": {
     "Paid Ads (Meta)": {
-      action: "Run ads built around your actual inventory, aimed at people actively planning an event, not just anyone browsing.",
-      value: "This usually means fewer clicks from people just looking, and more inquiries from people ready to reserve.",
+      action: "Build the right funnel, ad creative, and targeting strategy around weddings, corporate events, or private parties, so your calendar fills up months in advance instead of just chasing views and clicks.",
+      value: "This usually means fewer dollars spent on ads that get attention but no real reservation requests, and more of the right bookings locked in ahead of time.",
     },
     "Social Media Management": {
-      action: "Post your inventory and real setups on a consistent schedule instead of only when you remember to.",
-      value: "This typically keeps you top of mind for planners who need to know what's actually available before they commit.",
+      action: "Post your inventory and real setups on a consistent, professional system, with a real strategy behind what you post, while also connecting with planners, venues, and other vendors who can send you referrals.",
+      value: "This typically keeps you top of mind for people planning an event, and turns your page into something that brings in referrals, not just likes.",
     },
     "Email Marketing & Automation": {
-      action: "Set up automatic follow-up so reservation requests don't go cold while you're handling deliveries.",
-      value: "Vendors doing this usually recover bookings that would have gone to a competitor who responded faster.",
+      action: "Set up both automatic follow-up, so a reservation request doesn't go cold while you're handling deliveries, and nurture sequences for people still comparing rental options, so you're the one they remember once they're ready.",
+      value: "This usually means you stop losing bookings to silence, and you stay top of mind with people who weren't ready yet instead of losing them to a competitor.",
     },
     "Web Design & Development": {
-      action: "Rebuild your site so your inventory, pricing, and availability are easy to check without a phone call.",
+      action: "Build a site where your inventory, pricing, and availability are both easy to check and actually built to convert, since a pretty site and a site that turns visitors into inquiries are two different things, and we make sure yours is both.",
       value: "This cuts down the back-and-forth of answering what's in stock, and stops people from leaving before they reserve.",
     },
     "Review & Reputation Management": {
-      action: "Put a system in place to ask for reviews after every event your equipment is part of.",
-      value: "A strong review profile reassures people who are trusting you with their event logistics, often sight unseen.",
+      action: "Set up an automatic system that requests reviews after every event your equipment is part of and handles replies for you, so a steady stream of 5-star reviews builds without you having to think about it.",
+      value: "This means your reputation keeps building itself in the background while you're handling logistics for other events.",
     },
   },
 };

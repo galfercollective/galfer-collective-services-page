@@ -53,6 +53,7 @@ const ALLOWED_ORIGINS = [
   "https://inquire.galfercollective.com",
 ];
 const BOOKING_URL = "https://www.galfercollective.com/contact";
+const CASE_STUDIES_URL = "https://www.galfercollective.com/#case-studies";
 const CONTACT_EMAIL = "zyrene@galfercollective.com";
 
 /**
@@ -296,7 +297,7 @@ function buildLeadEmailHtml(data) {
     recommendationsHtml +=
       '<div style="margin: 0 0 20px;">' +
       '<p style="margin: 0 0 4px; font-weight: 600; color: #0f1328;">' + num + ". " + escapeHtml(copy.action) + "</p>" +
-      '<p style="margin: 0 0 0 20px; color: #444;">' + escapeHtml(copy.value) + "</p>" +
+      '<p style="margin: 0; color: #444;">' + escapeHtml(copy.value) + "</p>" +
       "</div>";
   });
 
@@ -322,6 +323,7 @@ function buildLeadEmailHtml(data) {
     intro +
     recommendationsHtml +
     closing +
+    '<p>Want to see this play out for a real business first? Take a look at <a href="' + CASE_STUDIES_URL + '" style="color:#454bdd;">results from clients we\'ve worked with</a>.</p>' +
     "<p>If you'd like to talk it through, you're welcome to book a free strategy call:</p>" +
     '<p><a href="' + BOOKING_URL + '" style="display:inline-block;background:#454bdd;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:600;">Book your free strategy call</a></p>' +
     '<p>Not ready for a call yet? Feel free to just email us at <a href="mailto:' + CONTACT_EMAIL + '" style="color:#454bdd;">' + CONTACT_EMAIL + "</a>.</p>" +

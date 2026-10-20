@@ -49,6 +49,7 @@
  */
 const ALLOWED_ORIGINS = [
   "https://galfercollective.com",
+  "https://www.galfercollective.com",
   "https://inquire.galfercollective.com",
 ];
 const BOOKING_URL = "https://www.galfercollective.com/contact";

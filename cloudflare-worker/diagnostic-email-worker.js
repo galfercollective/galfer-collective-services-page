@@ -56,9 +56,11 @@ const BOOKING_URL = "https://www.galfercollective.com/contact";
 const CONTACT_EMAIL = "zyrene@galfercollective.com";
 
 /**
- * Per-service email copy: an action framed around what to DO (not the
- * service name as a headline), plus why it's worth doing — kept honest
- * ("typically", "usually") rather than overpromising specific numbers.
+ * Generic, vendor-agnostic fallback: used for "Other" and for any vendor
+ * type not covered in SERVICE_COPY_BY_VENDOR below. An action framed around
+ * what to DO (not the service name as a headline), plus why it's worth
+ * doing — kept honest ("typically", "usually") rather than overpromising
+ * specific numbers.
  */
 const SERVICE_COPY = {
   "Paid Ads (Meta)": {
@@ -80,6 +82,168 @@ const SERVICE_COPY = {
   "Review & Reputation Management": {
     action: "Put a system in place to consistently generate and respond to reviews.",
     value: "A strong review profile does a lot of the convincing before anyone gets you on a call, which shortens the sales conversation and closes leads faster.",
+  },
+};
+
+/**
+ * Vendor-specific copy. Keyed by the exact vendorType string the quiz
+ * sends (see VENDOR_TYPES in the page's own script). Falls back to
+ * SERVICE_COPY above for "Other" or any vendor type not listed here.
+ */
+const SERVICE_COPY_BY_VENDOR = {
+  "Photographer / Videographer": {
+    "Paid Ads (Meta)": {
+      action: "Run ads built around your actual photo and video work, aimed at people actively planning an event, not just anyone scrolling.",
+      value: "This usually means fewer clicks from people just looking, and more inquiries from couples and planners who are already further along and ready to book.",
+    },
+    "Social Media Management": {
+      action: "Put your best shoots and behind-the-scenes clips on a schedule instead of posting whenever you get around to it.",
+      value: "This typically keeps your feed looking active and current, which matters a lot to people comparing photographers before they ever reach out.",
+    },
+    "Email Marketing & Automation": {
+      action: "Set up automatic follow-up so questions about your packages and availability don't go cold while you're out shooting.",
+      value: "Vendors doing this usually book clients who would have otherwise gone with whoever replied first.",
+    },
+    "Web Design & Development": {
+      action: "Rebuild your site so your galleries load fast and your pricing and availability are easy to find.",
+      value: "This cuts down the back-and-forth of people messaging just to ask what you charge, and stops slow-loading photos from costing you the booking.",
+    },
+    "Review & Reputation Management": {
+      action: "Put a system in place to collect reviews right after each event, while the experience is still fresh.",
+      value: "A strong set of reviews does a lot of the convincing before anyone messages you, since most people check reviews before booking a photographer.",
+    },
+  },
+  "DJ / Live Entertainment": {
+    "Paid Ads (Meta)": {
+      action: "Run ads that show your actual energy on the mic or behind the decks, aimed at people planning an event, not just anyone scrolling.",
+      value: "This usually means fewer clicks from people who were never going to book, and more inquiries from people who already like your vibe.",
+    },
+    "Social Media Management": {
+      action: "Post real clips from real events on a consistent schedule instead of only when you remember to.",
+      value: "This typically keeps you visible to planners and couples comparing entertainment options months before their date.",
+    },
+    "Email Marketing & Automation": {
+      action: "Set up automatic follow-up so questions about your availability or packages don't go quiet before you get back to them.",
+      value: "Vendors doing this usually recover bookings from people who were ready, but never heard back in time.",
+    },
+    "Web Design & Development": {
+      action: "Rebuild your site so people can see your setup, hear a sample, and check your availability without messaging first.",
+      value: "This cuts down the back-and-forth of explaining your packages over DM, and stops people from leaving before they ever reach out.",
+    },
+    "Review & Reputation Management": {
+      action: "Put a system in place to ask for reviews right after the event, while people are still excited.",
+      value: "A strong review profile reassures planners and couples who have never heard you perform live before they book.",
+    },
+  },
+  "Caterer": {
+    "Paid Ads (Meta)": {
+      action: "Run ads built around your actual menu and plating, aimed at people planning an event, not just anyone hungry.",
+      value: "This usually means fewer clicks from people who just like food photos, and more inquiries from people actually planning a tasting.",
+    },
+    "Social Media Management": {
+      action: "Post your dishes and event setups on a consistent schedule instead of only when there's a free moment.",
+      value: "This typically keeps your food looking current and appealing to people comparing caterers before they reach out.",
+    },
+    "Email Marketing & Automation": {
+      action: "Set up automatic follow-up so quote requests and tasting inquiries don't go cold while you're prepping for an event.",
+      value: "Vendors doing this usually recover bookings that would have gone to whoever responded first.",
+    },
+    "Web Design & Development": {
+      action: "Rebuild your site so your menus, packages, and minimums are easy to find without a phone call.",
+      value: "This cuts down the back-and-forth of answering the same pricing questions, and stops people from leaving before they inquire.",
+    },
+    "Review & Reputation Management": {
+      action: "Put a system in place to ask for reviews after the event, while the food and service are still top of mind.",
+      value: "A strong review profile builds trust before anyone tastes a single bite, which matters since catering is a big investment for most clients.",
+    },
+  },
+  "Venue": {
+    "Paid Ads (Meta)": {
+      action: "Run ads that show your actual space and setups, aimed at people actively touring venues for their date, not just anyone browsing.",
+      value: "This usually means fewer clicks from people just admiring photos, and more tour requests from people seriously considering your venue.",
+    },
+    "Social Media Management": {
+      action: "Post real setups and events on a consistent schedule instead of only when you remember to.",
+      value: "This typically keeps your space top of mind for planners and couples comparing venues over several months.",
+    },
+    "Email Marketing & Automation": {
+      action: "Set up automatic follow-up so tour requests and date inquiries don't go quiet while you're hosting an event.",
+      value: "Vendors doing this usually fill quiet dates that would have otherwise gone unbooked.",
+    },
+    "Web Design & Development": {
+      action: "Rebuild your site so capacity, pricing, and open dates are easy to find without a phone call.",
+      value: "This cuts down the back-and-forth of answering the same availability questions, and stops people from leaving before they request a tour.",
+    },
+    "Review & Reputation Management": {
+      action: "Put a system in place to ask for reviews after every event held at your venue.",
+      value: "A strong review profile reassures planners who are choosing between several venues before they ever reach out.",
+    },
+  },
+  "Event Planner / Coordinator": {
+    "Paid Ads (Meta)": {
+      action: "Run ads built around real events you've planned, aimed at people actively planning their own, not just anyone browsing inspiration.",
+      value: "This usually means fewer clicks from people just window shopping, and more inquiries from people ready to hire a planner.",
+    },
+    "Social Media Management": {
+      action: "Post real events and behind-the-scenes planning on a consistent schedule instead of only when you remember to.",
+      value: "This typically builds the kind of trust that gets people comfortable handing over their whole event to you.",
+    },
+    "Email Marketing & Automation": {
+      action: "Set up automatic follow-up so consultation requests don't go cold while you're managing an event.",
+      value: "Vendors doing this usually book clients who would have otherwise gone with whoever replied first.",
+    },
+    "Web Design & Development": {
+      action: "Rebuild your site so your process, packages, and past events are easy to find without a call.",
+      value: "This cuts down the back-and-forth of explaining what you do, and stops people from leaving before they ever reach out.",
+    },
+    "Review & Reputation Management": {
+      action: "Put a system in place to ask for reviews once the event wraps, while clients are still grateful.",
+      value: "A strong review profile does a lot of the convincing before anyone trusts you with their event.",
+    },
+  },
+  "Florist / Decor": {
+    "Paid Ads (Meta)": {
+      action: "Run ads built around your actual arrangements and installations, aimed at people planning an event, not just anyone who likes flowers.",
+      value: "This usually means fewer clicks from casual scrollers, and more inquiries from people ready to book a consultation.",
+    },
+    "Social Media Management": {
+      action: "Post your designs on a consistent schedule instead of only when you have time after an event.",
+      value: "This typically keeps your work visible to people comparing florists months before their date.",
+    },
+    "Email Marketing & Automation": {
+      action: "Set up automatic follow-up so quote requests don't go quiet while you're prepping for an event.",
+      value: "Vendors doing this usually recover bookings that would have gone to whoever responded first.",
+    },
+    "Web Design & Development": {
+      action: "Rebuild your site so your packages and starting prices are easy to find without a phone call.",
+      value: "This cuts down the back-and-forth of answering the same pricing questions, and stops people from leaving before they inquire.",
+    },
+    "Review & Reputation Management": {
+      action: "Put a system in place to ask for reviews after the event, once everyone has seen the final arrangements.",
+      value: "A strong review profile builds trust before anyone sees your work in person.",
+    },
+  },
+  "Rentals & Equipment": {
+    "Paid Ads (Meta)": {
+      action: "Run ads built around your actual inventory, aimed at people actively planning an event, not just anyone browsing.",
+      value: "This usually means fewer clicks from people just looking, and more inquiries from people ready to reserve.",
+    },
+    "Social Media Management": {
+      action: "Post your inventory and real setups on a consistent schedule instead of only when you remember to.",
+      value: "This typically keeps you top of mind for planners who need to know what's actually available before they commit.",
+    },
+    "Email Marketing & Automation": {
+      action: "Set up automatic follow-up so reservation requests don't go cold while you're handling deliveries.",
+      value: "Vendors doing this usually recover bookings that would have gone to a competitor who responded faster.",
+    },
+    "Web Design & Development": {
+      action: "Rebuild your site so your inventory, pricing, and availability are easy to check without a phone call.",
+      value: "This cuts down the back-and-forth of answering what's in stock, and stops people from leaving before they reserve.",
+    },
+    "Review & Reputation Management": {
+      action: "Put a system in place to ask for reviews after every event your equipment is part of.",
+      value: "A strong review profile reassures people who are trusting you with their event logistics, often sight unseen.",
+    },
   },
 };
 
@@ -119,11 +283,13 @@ function buildLeadEmailHtml(data) {
   var firstName = escapeHtml(data.firstName || "there");
   var services = Array.isArray(data.recommendedServices) ? data.recommendedServices : [];
 
+  var vendorCopy = SERVICE_COPY_BY_VENDOR[data.vendorType];
+
   var recommendationsHtml = "";
   var mentionedServices = [];
   var num = 0;
   services.slice(0, 3).forEach(function (name) {
-    var copy = SERVICE_COPY[name];
+    var copy = (vendorCopy && vendorCopy[name]) || SERVICE_COPY[name];
     if (!copy) return;
     num++;
     mentionedServices.push(name);

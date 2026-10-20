@@ -13,8 +13,15 @@
  *    entire file in its place. Click "Deploy".
  * 4. Go to the Worker's Settings -> Variables and Secrets -> Add:
  *      RESEND_API_KEY   = your Resend API key (from resend.com -> API Keys)
- *      EMAIL_FROM       = the verified sender, e.g. "Galfer Collective <hello@galfercollective.com>"
- *                         (must be on a domain you've verified in Resend)
+ *      EMAIL_FROM       = the sender, e.g. "Galfer Collective <hello@galfercollective.com>"
+ *                         (the DOMAIN must be verified in Resend; the mailbox
+ *                         itself does not need to exist — Resend only checks
+ *                         DNS records on the domain, not that an inbox is live)
+ *      REPLY_TO         = where replies should actually land, e.g.
+ *                         "zyrene@galfercollective.com" — set this to a real,
+ *                         monitored inbox so a lead's reply doesn't vanish
+ *                         into an unmonitored "hello@" address. Optional: if
+ *                         left unset, replies go to EMAIL_FROM instead.
  *    Make sure RESEND_API_KEY is added as "Secret" (encrypted), not plain text.
  * 5. Copy the Worker's URL (shown on its overview page, looks like
  *    https://diagnostic-email.<your-subdomain>.workers.dev).
@@ -107,6 +114,7 @@ export default {
         body: JSON.stringify({
           from: env.EMAIL_FROM,
           to: data.email,
+          reply_to: env.REPLY_TO || env.EMAIL_FROM,
           subject: "Your diagnosis is in, " + firstName,
           html: buildEmailHtml(data),
         }),

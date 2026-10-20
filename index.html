@@ -655,6 +655,12 @@
         text-transform: uppercase;
         color: rgba(176, 179, 214, 0.92);
       }
+      .lead-field-optional {
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: normal;
+        color: rgba(176, 179, 214, 0.65);
+      }
       .lead-field input {
         width: 100%;
         box-sizing: border-box;
@@ -1254,6 +1260,10 @@
                       <div class="lead-field">
                         <label for="lead-phone">Phone</label>
                         <input type="tel" id="lead-phone" name="phone" autocomplete="tel" required />
+                      </div>
+                      <div class="lead-field">
+                        <label for="lead-website">Website <span class="lead-field-optional">(optional)</span></label>
+                        <input type="url" id="lead-website" name="website" autocomplete="url" placeholder="yourbusiness.com" />
                       </div>
                       <label class="lead-consent-row" for="lead-consent">
                         <input type="checkbox" id="lead-consent" name="consent" required />
@@ -2041,6 +2051,7 @@
           var firstName = document.getElementById("lead-first-name").value.trim();
           var email = document.getElementById("lead-email").value.trim();
           var phone = document.getElementById("lead-phone").value.trim();
+          var website = document.getElementById("lead-website").value.trim();
           var consent = document.getElementById("lead-consent").checked;
 
           var diagnosis = computeDiagnosis();
@@ -2051,6 +2062,7 @@
             firstName: firstName,
             email: email,
             phone: phone,
+            website: website,
             consent: consent,
             vendorType: vendorType,
             avgMonthlyRevenue: revenueBracket,

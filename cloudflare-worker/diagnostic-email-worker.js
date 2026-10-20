@@ -25,9 +25,9 @@
  *                           into an unmonitored "hello@" address. Optional: if
  *                           left unset, replies go to EMAIL_FROM instead.
  *      INTERNAL_NOTIFY_EMAIL = where YOU get notified of each new lead, with
- *                           full detail (phone, every flagged problem, revenue
- *                           bracket). Optional: if left unset, falls back to
- *                           REPLY_TO, then EMAIL_FROM.
+ *                           full detail (phone, website, every flagged
+ *                           problem, revenue bracket). Optional: if left
+ *                           unset, falls back to REPLY_TO, then EMAIL_FROM.
  *    Make sure RESEND_API_KEY is added as "Secret" (encrypted), not plain text.
  * 5. Copy the Worker's URL (shown on its overview page, looks like
  *    https://diagnostic-email.<your-subdomain>.workers.dev).
@@ -40,6 +40,35 @@
  */
 
 const ALLOWED_ORIGIN = "https://inquire.galfercollective.com";
+const BOOKING_URL = "https://www.galfercollective.com/contact";
+
+/**
+ * Per-service email copy: an action framed around what to DO (not the
+ * service name as a headline), plus why it's worth doing — kept honest
+ * ("typically", "usually") rather than overpromising specific numbers.
+ */
+const SERVICE_COPY = {
+  "Paid Ads (Meta)": {
+    action: "Rebuild your ad campaigns around what actually leads to bookings, not just clicks.",
+    value: "This usually means you stop burning budget on ads that attract lookers instead of bookers, and get back the few hours a week that go into tweaking campaigns that weren't converting.",
+  },
+  "Social Media Management": {
+    action: "Put your content on a consistent, professional system instead of posting whenever you remember to.",
+    value: "This typically frees up several hours a week that would otherwise go into planning, shooting, and posting, while actually turning your feed into something that brings in inquiries.",
+  },
+  "Email Marketing & Automation": {
+    action: "Set up automatic follow-up so no inquiry goes quiet, even when you're on-site shooting or working an event.",
+    value: "Vendors doing this usually recover bookings they would have otherwise lost to silence, without spending hours a week manually chasing leads.",
+  },
+  "Web Design & Development": {
+    action: "Rebuild your site so people can see your pricing, packages, and availability without having to message you first.",
+    value: "This cuts down the back-and-forth of answering the same questions over DM or phone, and stops potential clients from leaving before they ever reach out.",
+  },
+  "Review & Reputation Management": {
+    action: "Put a system in place to consistently generate and respond to reviews.",
+    value: "A strong review profile does a lot of the convincing before anyone gets you on a call, which shortens the sales conversation and closes leads faster.",
+  },
+};
 
 function corsHeaders() {
   return {
@@ -70,46 +99,81 @@ function nl2br(s) {
 
 function buildLeadEmailHtml(data) {
   var firstName = escapeHtml(data.firstName || "there");
-  var vendorType = escapeHtml(data.vendorType || "vendor");
-  var servicesText = escapeHtml(data.recommendedServicesText || "a few key areas");
-  var summary = escapeHtml(data.summary || "");
+  var vendorType = escapeHtml(data.vendorType || "your");
+  var services = Array.isArray(data.recommendedServices) ? data.recommendedServices : [];
+
+  var recommendationsHtml = "";
+  var mentionedServices = [];
+  services.slice(0, 3).forEach(function (name) {
+    var copy = SERVICE_COPY[name];
+    if (!copy) return;
+    mentionedServices.push(name);
+    recommendationsHtml +=
+      '<div style="margin: 0 0 20px;">' +
+      '<p style="margin: 0 0 4px; font-weight: 600; color: #0f1328;">' + escapeHtml(copy.action) + "</p>" +
+      '<p style="margin: 0; color: #444;">' + escapeHtml(copy.value) + "</p>" +
+      "</div>";
+  });
+
+  var intro;
+  var closing;
+  if (!recommendationsHtml) {
+    intro =
+      "<p>Hey " + firstName + ",</p>" +
+      "<p>Based on what you told us, you didn't flag any major bottlenecks across the areas we covered &mdash; that's a good sign. The more useful conversation at this point is about what to strengthen next and where your biggest growth opportunity actually is.</p>";
+    closing = "";
+  } else {
+    intro =
+      "<p>Hey " + firstName + ",</p>" +
+      "<p>Based on what you told us about your " + vendorType + " business, here's what we'd focus on first:</p>";
+    closing =
+      mentionedServices.length
+        ? '<p style="margin-top:24px; color:#444;">This lines up with our ' + escapeHtml(formatList(mentionedServices)) + " work &mdash; happy to walk through exactly what it would look like for your business.</p>"
+        : "";
+  }
 
   return (
     '<div style="font-family: Inter, Arial, sans-serif; color: #0f1328; max-width: 560px; margin: 0 auto; line-height: 1.6;">' +
-    "<p>Hey " + firstName + ",</p>" +
-    "<p>You just ran through our diagnostic as a <strong>" + vendorType + "</strong>. Here's where we think you should focus first:</p>" +
-    '<p style="font-size: 18px; font-weight: 600; color: #454bdd;">' + servicesText + "</p>" +
-    "<p>" + summary + "</p>" +
-    "<p>Want to talk it through instead of just reading about it? Grab 30 minutes on our calendar &mdash; no pitch, just an honest conversation about what this looks like for your business:</p>" +
-    '<p><a href="https://inquire.galfercollective.com/#booking" style="display:inline-block;background:#454bdd;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:600;">Book your free strategy call</a></p>' +
+    intro +
+    recommendationsHtml +
+    closing +
+    "<p>If you'd like to talk it through, you're welcome to book a free strategy call:</p>" +
+    '<p><a href="' + BOOKING_URL + '" style="display:inline-block;background:#454bdd;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:600;">Book your free strategy call</a></p>' +
     "<p>Talk soon,<br/>Galfer Collective</p>" +
     "</div>"
   );
+}
+
+function formatList(names) {
+  if (names.length === 1) return names[0];
+  if (names.length === 2) return names[0] + " and " + names[1];
+  return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
 }
 
 function buildInternalNotificationHtml(data) {
   var firstName = escapeHtml(data.firstName || "(no name)");
   var email = escapeHtml(data.email || "");
   var phone = escapeHtml(data.phone || "(no phone)");
+  var website = data.website ? escapeHtml(data.website) : "(not provided)";
   var vendorType = escapeHtml(data.vendorType || "(not set)");
   var revenue = escapeHtml(data.avgMonthlyRevenue || "(not set)");
   var servicesText = escapeHtml(data.recommendedServicesText || "(none flagged)");
-  var summary = escapeHtml(data.summary || "");
   var problems = data.currentBusinessProblems ? nl2br(data.currentBusinessProblems) : "(none flagged)";
 
   return (
     '<div style="font-family: Inter, Arial, sans-serif; color: #0f1328; max-width: 600px; margin: 0 auto; line-height: 1.6;">' +
-    "<p><strong>New diagnostic lead</strong></p>" +
-    "<table style=\"border-collapse: collapse; width: 100%;\">" +
-    "<tr><td style=\"padding:4px 8px 4px 0; color:#666;\">Name</td><td style=\"padding:4px 0;\"><strong>" + firstName + "</strong></td></tr>" +
-    "<tr><td style=\"padding:4px 8px 4px 0; color:#666;\">Email</td><td style=\"padding:4px 0;\"><a href=\"mailto:" + email + "\">" + email + "</a></td></tr>" +
-    "<tr><td style=\"padding:4px 8px 4px 0; color:#666;\">Phone</td><td style=\"padding:4px 0;\">" + phone + "</td></tr>" +
-    "<tr><td style=\"padding:4px 8px 4px 0; color:#666;\">Vendor type</td><td style=\"padding:4px 0;\">" + vendorType + "</td></tr>" +
-    "<tr><td style=\"padding:4px 8px 4px 0; color:#666;\">Avg. monthly revenue</td><td style=\"padding:4px 0;\">" + revenue + "</td></tr>" +
+    "<p style=\"font-size:16px;\"><strong>New diagnostic lead: " + firstName + "</strong></p>" +
+    "<table style=\"border-collapse: collapse; width: 100%; margin-bottom: 16px;\">" +
+    "<tr><td style=\"padding:4px 8px 4px 0; color:#666; white-space:nowrap;\">Email</td><td style=\"padding:4px 0;\"><a href=\"mailto:" + email + "\">" + email + "</a></td></tr>" +
+    "<tr><td style=\"padding:4px 8px 4px 0; color:#666; white-space:nowrap;\">Phone</td><td style=\"padding:4px 0;\"><strong>" + phone + "</strong></td></tr>" +
+    "<tr><td style=\"padding:4px 8px 4px 0; color:#666; white-space:nowrap;\">Website</td><td style=\"padding:4px 0;\">" + website + "</td></tr>" +
+    "<tr><td style=\"padding:4px 8px 4px 0; color:#666; white-space:nowrap;\">Vendor type</td><td style=\"padding:4px 0;\">" + vendorType + "</td></tr>" +
+    "<tr><td style=\"padding:4px 8px 4px 0; color:#666; white-space:nowrap;\">Avg. monthly revenue</td><td style=\"padding:4px 0;\">" + revenue + "</td></tr>" +
     "</table>" +
-    "<p style=\"margin-top:16px;\"><strong>Recommended services:</strong><br/>" + servicesText + "</p>" +
-    "<p><strong>Summary:</strong><br/>" + summary + "</p>" +
-    "<p><strong>Everything they flagged:</strong><br/>" + problems + "</p>" +
+    "<p style=\"margin:0 0 4px;\"><strong>Everything they flagged:</strong></p>" +
+    "<p style=\"margin:0 0 16px;\">" + problems + "</p>" +
+    "<p style=\"margin:0 0 4px;\"><strong>Recommended services (priority order):</strong></p>" +
+    "<p style=\"margin:0;\">" + servicesText + "</p>" +
     "</div>"
   );
 }

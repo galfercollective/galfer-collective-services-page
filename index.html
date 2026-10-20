@@ -1597,6 +1597,23 @@
           return lines.join("\n");
         }
 
+        /**
+         * Structured version of the same data: one entry per flagged
+         * service, carrying the exact problem strings selected for it, so
+         * the results-email Worker can match copy to the specific symptom
+         * the lead picked instead of just the service name.
+         */
+        function buildProblemsByService(orderedFlagged) {
+          return orderedFlagged.map(function(catIdx) {
+            var cat = QUIZ_CATEGORIES[catIdx];
+            var problems = selections[catIdx]
+              .slice()
+              .sort(function(a, b) { return a - b; })
+              .map(function(probIdx) { return cat.problems[probIdx]; });
+            return { service: cat.serviceKey, problems: problems };
+          });
+        }
+
         var GHL_BOOKING_BASE = "https://api.leadconnectorhq.com/widget/booking/eCt4RbT1GTF0DirkTzNL";
 
         /**
@@ -1621,7 +1638,9 @@
          * avgMonthlyRevenue, recommendedServices (array),
          * recommendedServicesText (human-readable string),
          * currentBusinessProblems (plain text, "Service: problem" per
-         * line), summary, submittedAt, pageUrl.
+         * line), problemsByService (array of { service, problems[] },
+         * same data structured so the exact selected problem text can be
+         * matched to problem-specific copy), summary, submittedAt, pageUrl.
          */
         var GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/xfYy1Q5OWD60XgNpxwDE/webhook-trigger/9efdbef8-def2-4031-8e2a-b4b71b424530";
         var RESULTS_EMAIL_ENDPOINT = "https://diagnostic-email.galfermedia-smma.workers.dev/";
@@ -1997,6 +2016,7 @@
               ? "You have one clear bottleneck. Start here first."
               : "You have multiple connected bottlenecks. Start with the highest-impact areas first.";
           var problemsText = buildCurrentBusinessProblemsText(orderedFlagged);
+          var problemsByService = buildProblemsByService(orderedFlagged);
 
           return {
             hasFlagged: true,
@@ -2006,7 +2026,8 @@
             summaryIntro: summaryIntro,
             summary: summaryIntro + " Focus now: " + formatServiceList(focusNow) + ".",
             sentences: sentences,
-            problemsText: problemsText
+            problemsText: problemsText,
+            problemsByService: problemsByService
           };
         }
 
@@ -2085,6 +2106,7 @@
             recommendedServices: diagnosis.hasFlagged ? diagnosis.serviceNames : [],
             recommendedServicesText: diagnosis.hasFlagged ? formatServiceList(diagnosis.serviceNames) : "None flagged",
             currentBusinessProblems: diagnosis.hasFlagged ? diagnosis.problemsText : "",
+            problemsByService: diagnosis.hasFlagged ? diagnosis.problemsByService : [],
             summary: diagnosis.summary,
             submittedAt: new Date().toISOString(),
             pageUrl: window.location.href

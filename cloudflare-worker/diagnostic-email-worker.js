@@ -248,6 +248,174 @@ const SERVICE_COPY_BY_VENDOR = {
   },
 };
 
+/**
+ * Problem-specific copy, keyed by the EXACT problem text the quiz sends
+ * (see the `problems` arrays inside QUIZ_CATEGORIES in the page's own
+ * script). This is what makes the diagnosis land on the actual symptom a
+ * lead picked rather than just the service it falls under — e.g. "my ads
+ * used to work but have slowed down" is a creative-fatigue problem, not
+ * the same as "I don't know who my ads are reaching," even though both
+ * fall under Paid Ads.
+ *
+ * Used before the vendor/service-level fallback copy in
+ * buildLeadEmailHtml: if a flagged service has a selected problem with an
+ * entry here, that's what gets used; only services with no matching entry
+ * fall back to SERVICE_COPY_BY_VENDOR / SERVICE_COPY.
+ */
+const PROBLEM_COPY = {
+  // Paid Ads (Meta)
+  "My ads get clicks but no one books or inquires": {
+    action: "Fix the disconnect between what's getting attention and what's actually converting, rebuilding the funnel and offer around the one action that matters, an inquiry or a booking, not a click.",
+    value: "This means the clicks you're already paying for turn into inquiries instead of stopping at a view, so your ad spend actually shows up as leads.",
+  },
+  "I cannot tell if my ads are actually working": {
+    action: "Put proper tracking and reporting in place so you can see exactly which ads are producing real inquiries and which ones are just burning budget.",
+    value: "This means you stop guessing and start making decisions based on what's actually working, so every dollar either proves itself or gets reallocated.",
+  },
+  "My ad creative looks cheap and isn't aligned with my goals": {
+    action: "Rebuild your ad creative so it looks like your brand and is built around the specific goal each campaign is running for, not a generic template.",
+    value: "This means the first impression your ads make actually matches the quality of your work, so people take the offer seriously enough to inquire.",
+  },
+  "I do not know who my ads are actually reaching": {
+    action: "Rebuild your targeting around the people who actually book with you, rather than letting a broad, untargeted audience eat your budget.",
+    value: "This means your budget goes toward the people likely to actually inquire, so you pay less per real lead instead of paying for reach that never converts.",
+  },
+  "My ads used to work but have slowed down": {
+    action: "Refresh your ad creative before fatigue fully sets in. The same creative shown to the same audience for too long is usually what's quietly driving your results down, not something broken in the strategy itself.",
+    value: "This means you keep the momentum your ads already proved they could get, instead of waiting until performance tanks and starting over from scratch.",
+  },
+  "I am spending money on ads without a clear budget or goal": {
+    action: "Set a clear budget and a specific goal for every campaign, tied to what you actually want it to produce, so spend is intentional instead of just \"keeping the ads on.\"",
+    value: "This means you always know what you're paying for and whether it's working, instead of ads running in the background with no real target to hit.",
+  },
+  "I want to grow faster and I'm ready to invest in ads": {
+    action: "Build a scaling plan around your strongest offer and audience, with the funnel and creative in place to handle the extra demand before more budget goes behind it.",
+    value: "This means the extra investment actually turns into more bookings, instead of just amplifying whatever gaps already exist in your funnel.",
+  },
+  // Social Media Management
+  "I have the media, but not the time to turn it into content": {
+    action: "Take the photos and videos you already have and turn them into a consistent posting system, so the content you've already paid to create actually gets used.",
+    value: "This means the work you've already done keeps earning you visibility, instead of sitting unused on a hard drive.",
+  },
+  "I do not know what to post or how often": {
+    action: "Build a content strategy and posting calendar around what your actual audience responds to, so every post has a purpose.",
+    value: "This means you stop guessing what to post, and your presence builds toward getting inquiries instead of just filling space.",
+  },
+  "My content looks inconsistent and unprofessional": {
+    action: "Bring your visuals, captions, and posting into one consistent, professional system that looks like your brand every time.",
+    value: "This means people see a business that looks like it's thriving, which matters because most people check your social before they ever reach out.",
+  },
+  "My competitor social looks way better than mine": {
+    action: "Rebuild your presence with the same level of polish your competitors are using, built around your actual work and voice instead of copying theirs.",
+    value: "This means you stop losing the comparison before someone even messages you, and start winning it.",
+  },
+  "My engagement has dropped and I do not know why": {
+    action: "Diagnose what changed, whether it's the content, the timing, or the platform itself, and rebuild a strategy around what's actually getting traction now.",
+    value: "This means you stop posting into a void and start getting back the visibility that used to come naturally.",
+  },
+  "I am not showing up consistently across platforms": {
+    action: "Put a system in place that keeps you posting consistently everywhere your clients actually look, not just the one platform you remember to check.",
+    value: "This means people find an active, trustworthy business wherever they look you up, instead of a page that looks abandoned.",
+  },
+  "I do not have a system for turning followers into inquiries": {
+    action: "Build a clear path from someone finding your page to actually reaching out, with the calls-to-action and content built to move people to inquire.",
+    value: "This means your following finally turns into the bookings it should have been producing all along.",
+  },
+  // Email Marketing & Automation
+  "I follow up with inquiries manually and it is not sustainable": {
+    action: "Automate your follow-up so every inquiry gets a timely, consistent response without you having to remember to send it yourself.",
+    value: "This means no inquiry falls through the cracks just because you were busy with an event, and you get your time back.",
+  },
+  "I have a list of past clients and leads I never actually use": {
+    action: "Turn that list into an active nurture and re-engagement sequence, so the people on it hear from you instead of sitting forgotten.",
+    value: "This means the leads and past clients you already have start producing referrals and repeat bookings instead of going cold.",
+  },
+  "People ask about pricing or availability, then go quiet": {
+    action: "Set up a follow-up sequence specifically for people who ask and disappear, so you stay in front of them instead of letting silence be the last word.",
+    value: "This means the leads who went quiet come back into the conversation, instead of being lost to whoever else they're comparing you against.",
+  },
+  "I do not have a way to stay in touch for repeat or referral business": {
+    action: "Set up a long-term nurture sequence for past clients, so you stay top of mind for repeat bookings and referrals long after the event is over.",
+    value: "This means your best source of future business, people who already trust you, keeps hearing from you instead of forgetting you exist.",
+  },
+  "My emails do not look professional or on-brand": {
+    action: "Rebuild your email templates to look like your brand, polished and consistent every time they land in someone's inbox.",
+    value: "This means your emails reinforce the same quality people see in your work, instead of undercutting it.",
+  },
+  "I lose track of who I already followed up with": {
+    action: "Put a proper system in place that tracks every lead and every follow-up automatically, so nothing depends on your memory.",
+    value: "This means no lead gets double-messaged or forgotten, and you always know exactly where every conversation stands.",
+  },
+  // Web Design & Development
+  "My site was built years ago and looks outdated": {
+    action: "Rebuild your site with a modern design that actually reflects the level you're at now, not where your business was when the site was built.",
+    value: "This means your site stops undercutting the impression your work makes everywhere else.",
+  },
+  "Visitors can't find my pricing, packages, or availability": {
+    action: "Restructure your site so pricing, packages, and availability are easy to find in a couple of clicks, instead of buried or missing.",
+    value: "This means fewer people leave out of frustration, and more of them actually reach out because the information they needed was right there.",
+  },
+  "People land on my site and leave without reaching out": {
+    action: "Rebuild the site around a clear path to inquire, with the layout, copy, and calls-to-action built to move someone from looking to reaching out.",
+    value: "This means the traffic you're already getting stops leaking away and starts converting into actual inquiries.",
+  },
+  "My site does not look good on phones": {
+    action: "Rebuild your site to work properly on mobile, since most people checking you out are doing it from their phone.",
+    value: "This means you stop losing the majority of your visitors to a broken, hard-to-use experience before they ever get to your work.",
+  },
+  "I do not have a simple way for people to check availability or inquire": {
+    action: "Add a simple, direct way for people to check your availability or inquire right from the site, without extra steps or back and forth.",
+    value: "This means more of your visitors actually follow through and inquire, instead of giving up partway there.",
+  },
+  "My site does not show enough of my actual work": {
+    action: "Rebuild the site to actually showcase your best work properly, with a gallery and structure built to sell what you do.",
+    value: "This means visitors get the real sense of your work's quality in the first few seconds, instead of leaving undecided.",
+  },
+  // Review & Reputation Management
+  "I have bad reviews I never responded to": {
+    action: "Respond to those reviews professionally and set up a process so no review, good or bad, goes unanswered again.",
+    value: "This means people see a business that handles feedback like a pro, which can turn even a bad review into a reason to trust you.",
+  },
+  "I do not have a system for generating new reviews": {
+    action: "Set up an automatic system that requests reviews after every event, so new 5-star reviews come in consistently instead of relying on clients to think of it themselves.",
+    value: "This means your review count and rating keep climbing in the background, without you having to ask every client individually.",
+  },
+  "My Google rating is hurting first impressions": {
+    action: "Build a steady stream of new reviews to improve your overall rating, so the first thing people see when they search you is a strong one.",
+    value: "This means your rating stops being the reason people choose a competitor before they even look at your work.",
+  },
+  "Clients say good things, just not publicly": {
+    action: "Make it simple for happy clients to turn what they already tell you privately into a public review, with an easy, well-timed request.",
+    value: "This means the praise you're already earning actually shows up where future clients can see it.",
+  },
+  "I lose leads to competitors with more reviews": {
+    action: "Close the gap by building a consistent flow of new reviews, so your reputation stops being the deciding factor that sends leads elsewhere.",
+    value: "This means you compete on the strength of your actual work again, instead of losing to whoever simply has more reviews.",
+  },
+  "I do not know how to ask clients for reviews without it feeling awkward": {
+    action: "Set up an automatic request sequence that asks for you, at the right moment, so you never have to have that conversation yourself.",
+    value: "This means reviews keep coming in without you having to personally ask, or worry about the timing or wording.",
+  },
+};
+
+/** Looks up problem-specific copy for the first selected problem (on this
+ * service) that has an entry in PROBLEM_COPY. Returns null if the service
+ * wasn't flagged, has no problemsByService entry, or none of its selected
+ * problems have specific copy, so callers can fall back to service-level
+ * copy. */
+function pickProblemCopy(problemsByService, serviceName) {
+  if (!Array.isArray(problemsByService)) return null;
+  for (var i = 0; i < problemsByService.length; i++) {
+    if (problemsByService[i].service !== serviceName) continue;
+    var problems = problemsByService[i].problems || [];
+    for (var j = 0; j < problems.length; j++) {
+      var copy = PROBLEM_COPY[problems[j]];
+      if (copy) return copy;
+    }
+  }
+  return null;
+}
+
 function pickAllowedOrigin(request) {
   var origin = request.headers.get("Origin") || "";
   return ALLOWED_ORIGINS.indexOf(origin) !== -1 ? origin : ALLOWED_ORIGINS[0];
@@ -276,21 +444,22 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
-function nl2br(s) {
-  return escapeHtml(s).replace(/\n/g, "<br/>");
-}
+var FOCUS_SERVICE_COUNT = 2;
 
 function buildLeadEmailHtml(data) {
   var firstName = escapeHtml(data.firstName || "there");
   var services = Array.isArray(data.recommendedServices) ? data.recommendedServices : [];
+  var problemsByService = Array.isArray(data.problemsByService) ? data.problemsByService : [];
 
   var vendorCopy = SERVICE_COPY_BY_VENDOR[data.vendorType];
+  var focusServices = services.slice(0, FOCUS_SERVICE_COUNT);
+  var attentionServices = services.slice(FOCUS_SERVICE_COUNT);
 
   var recommendationsHtml = "";
   var mentionedServices = [];
   var num = 0;
-  services.slice(0, 3).forEach(function (name) {
-    var copy = (vendorCopy && vendorCopy[name]) || SERVICE_COPY[name];
+  focusServices.forEach(function (name) {
+    var copy = pickProblemCopy(problemsByService, name) || (vendorCopy && vendorCopy[name]) || SERVICE_COPY[name];
     if (!copy) return;
     num++;
     mentionedServices.push(name);
@@ -300,6 +469,18 @@ function buildLeadEmailHtml(data) {
       '<p style="margin: 0; color: #444;">' + escapeHtml(copy.value) + "</p>" +
       "</div>";
   });
+
+  // Any flagged service beyond the top focusServices still gets named, so
+  // nothing the lead actually answered goes silently unacknowledged, just
+  // without the full action/value breakdown reserved for the focus areas.
+  var attentionHtml = "";
+  if (attentionServices.length) {
+    attentionHtml =
+      '<p style="margin: 20px 0 0; color:#444;"><strong>Also worth your attention:</strong> ' +
+      escapeHtml(formatList(attentionServices)) +
+      ". You flagged some things here too. Once the above is dialed in, this is next in line." +
+      "</p>";
+  }
 
   var intro;
   var closing;
@@ -322,6 +503,7 @@ function buildLeadEmailHtml(data) {
     '<div style="font-family: Inter, Arial, sans-serif; font-size: 17px; color: #0f1328; max-width: 560px; margin: 0 auto; line-height: 1.6;">' +
     intro +
     recommendationsHtml +
+    attentionHtml +
     closing +
     '<p>Want to see this play out for a real business first? Take a look at <a href="' + CASE_STUDIES_URL + '" style="color:#454bdd;">results from clients we\'ve worked with</a>.</p>' +
     "<p>If you'd like to talk it through, you're welcome to book a free strategy call:</p>" +
@@ -338,6 +520,48 @@ function formatList(names) {
   return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
 }
 
+/**
+ * Renders "Everything they flagged" as bullets, grouped by service when
+ * the structured problemsByService field is present; falls back to
+ * splitting the plain-text "Service: problem" lines so this still works
+ * against any payload sent before that field existed.
+ */
+function buildFlaggedListHtml(data) {
+  var problemsByService = Array.isArray(data.problemsByService) ? data.problemsByService : null;
+  if (problemsByService && problemsByService.length) {
+    return problemsByService
+      .map(function (entry) {
+        var items = (entry.problems || [])
+          .map(function (p) { return "<li>" + escapeHtml(p) + "</li>"; })
+          .join("");
+        return (
+          '<p style="margin:0 0 4px;"><strong>' + escapeHtml(entry.service) + "</strong></p>" +
+          '<ul style="margin:0 0 14px; padding-left:20px;">' + items + "</ul>"
+        );
+      })
+      .join("");
+  }
+
+  var lines = String(data.currentBusinessProblems || "").split("\n").filter(Boolean);
+  if (!lines.length) return '<p style="margin:0 0 16px;">(none flagged)</p>';
+  return (
+    '<ul style="margin:0 0 16px; padding-left:20px;">' +
+    lines.map(function (line) { return "<li>" + escapeHtml(line) + "</li>"; }).join("") +
+    "</ul>"
+  );
+}
+
+/** Renders "Recommended services" as a numbered, priority-ordered list. */
+function buildRecommendedListHtml(data) {
+  var services = Array.isArray(data.recommendedServices) ? data.recommendedServices : [];
+  if (!services.length) return '<p style="margin:0;">(none flagged)</p>';
+  return (
+    '<ol style="margin:0; padding-left:20px;">' +
+    services.map(function (name) { return "<li>" + escapeHtml(name) + "</li>"; }).join("") +
+    "</ol>"
+  );
+}
+
 function buildInternalNotificationHtml(data) {
   var firstName = escapeHtml(data.firstName || "(no name)");
   var email = escapeHtml(data.email || "");
@@ -345,8 +569,6 @@ function buildInternalNotificationHtml(data) {
   var website = data.website ? escapeHtml(data.website) : "(not provided)";
   var vendorType = escapeHtml(data.vendorType || "(not set)");
   var revenue = escapeHtml(data.avgMonthlyRevenue || "(not set)");
-  var servicesText = escapeHtml(data.recommendedServicesText || "(none flagged)");
-  var problems = data.currentBusinessProblems ? nl2br(data.currentBusinessProblems) : "(none flagged)";
 
   return (
     '<div style="font-family: Inter, Arial, sans-serif; font-size: 17px; color: #0f1328; max-width: 600px; margin: 0 auto; line-height: 1.6;">' +
@@ -359,9 +581,9 @@ function buildInternalNotificationHtml(data) {
     "<tr><td style=\"padding:4px 8px 4px 0; color:#666; white-space:nowrap;\">Avg. monthly revenue</td><td style=\"padding:4px 0;\">" + revenue + "</td></tr>" +
     "</table>" +
     "<p style=\"margin:0 0 4px;\"><strong>Everything they flagged:</strong></p>" +
-    "<p style=\"margin:0 0 16px;\">" + problems + "</p>" +
+    buildFlaggedListHtml(data) +
     "<p style=\"margin:0 0 4px;\"><strong>Recommended services (priority order):</strong></p>" +
-    "<p style=\"margin:0;\">" + servicesText + "</p>" +
+    buildRecommendedListHtml(data) +
     "</div>"
   );
 }

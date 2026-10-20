@@ -34,12 +34,23 @@
  * 6. Give that URL to Claude (or paste it into RESULTS_EMAIL_ENDPOINT in the
  *    services-page repo's index.html) so the landing page can call it.
  *
- * If you ever move the landing page to a different domain, update
- * ALLOWED_ORIGIN below to match (or deploy will still work, it just won't
- * accept requests from a different origin's browser fetch).
+ * If you ever move the landing page to a different domain, or add a
+ * mirror of it, add that origin to ALLOWED_ORIGINS below (or deploy will
+ * still work, it just won't accept requests from an origin not listed
+ * there, since that's a browser CORS restriction, not something a page
+ * itself can override).
  */
 
-const ALLOWED_ORIGIN = "https://inquire.galfercollective.com";
+/**
+ * Every origin this Worker accepts browser requests from. Add or remove
+ * entries here as the diagnostic page moves or gets mirrored elsewhere —
+ * a page calling this Worker from an origin NOT in this list will have
+ * its request silently blocked by the browser (CORS), not by this code.
+ */
+const ALLOWED_ORIGINS = [
+  "https://galfercollective.com",
+  "https://inquire.galfercollective.com",
+];
 const BOOKING_URL = "https://www.galfercollective.com/contact";
 const CONTACT_EMAIL = "zyrene@galfercollective.com";
 
@@ -71,18 +82,23 @@ const SERVICE_COPY = {
   },
 };
 
-function corsHeaders() {
+function pickAllowedOrigin(request) {
+  var origin = request.headers.get("Origin") || "";
+  return ALLOWED_ORIGINS.indexOf(origin) !== -1 ? origin : ALLOWED_ORIGINS[0];
+}
+
+function corsHeaders(origin) {
   return {
-    "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+    "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
   };
 }
 
-function jsonResponse(body, status) {
+function jsonResponse(body, status, origin) {
   return new Response(JSON.stringify(body), {
     status: status,
-    headers: Object.assign({ "Content-Type": "application/json" }, corsHeaders()),
+    headers: Object.assign({ "Content-Type": "application/json" }, corsHeaders(origin)),
   });
 }
 
@@ -199,27 +215,29 @@ async function sendResendEmail(env, payload) {
 
 export default {
   async fetch(request, env) {
+    var origin = pickAllowedOrigin(request);
+
     if (request.method === "OPTIONS") {
-      return new Response(null, { headers: corsHeaders() });
+      return new Response(null, { headers: corsHeaders(origin) });
     }
 
     if (request.method !== "POST") {
-      return jsonResponse({ error: "Method not allowed" }, 405);
+      return jsonResponse({ error: "Method not allowed" }, 405, origin);
     }
 
     var data;
     try {
       data = await request.json();
     } catch (err) {
-      return jsonResponse({ error: "Invalid JSON body" }, 400);
+      return jsonResponse({ error: "Invalid JSON body" }, 400, origin);
     }
 
     if (!data || !data.email || !data.consent) {
-      return jsonResponse({ error: "email and consent are required" }, 400);
+      return jsonResponse({ error: "email and consent are required" }, 400, origin);
     }
 
     if (!env.RESEND_API_KEY || !env.EMAIL_FROM) {
-      return jsonResponse({ error: "Worker is not configured (missing RESEND_API_KEY or EMAIL_FROM)" }, 500);
+      return jsonResponse({ error: "Worker is not configured (missing RESEND_API_KEY or EMAIL_FROM)" }, 500, origin);
     }
 
     var firstName = data.firstName || "there";
@@ -233,7 +251,7 @@ export default {
         html: buildLeadEmailHtml(data),
       });
     } catch (err) {
-      return jsonResponse({ error: "Resend rejected the lead email", detail: String(err) }, 502);
+      return jsonResponse({ error: "Resend rejected the lead email", detail: String(err) }, 502, origin);
     }
 
     var internalTo = env.INTERNAL_NOTIFY_EMAIL || env.REPLY_TO || env.EMAIL_FROM;
@@ -251,6 +269,6 @@ export default {
       console.error("Internal notification email failed", err);
     }
 
-    return jsonResponse({ ok: true }, 200);
+    return jsonResponse({ ok: true }, 200, origin);
   },
 };

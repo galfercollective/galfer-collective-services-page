@@ -1263,7 +1263,7 @@
                       </div>
                       <div class="lead-field">
                         <label for="lead-website">Website <span class="lead-field-optional">(optional)</span></label>
-                        <input type="url" id="lead-website" name="website" autocomplete="url" placeholder="yourbusiness.com" />
+                        <input type="text" id="lead-website" name="website" autocomplete="url" placeholder="yourbusiness.com" />
                       </div>
                       <label class="lead-consent-row" for="lead-consent">
                         <input type="checkbox" id="lead-consent" name="consent" required />
@@ -1611,7 +1611,7 @@
          * line), summary, submittedAt, pageUrl.
          */
         var GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/xfYy1Q5OWD60XgNpxwDE/webhook-trigger/9efdbef8-def2-4031-8e2a-b4b71b424530";
-        var RESULTS_EMAIL_ENDPOINT = "";
+        var RESULTS_EMAIL_ENDPOINT = "https://diagnostic-email.galfermedia-smma.workers.dev/";
 
         function postJson(url, payload, label) {
           if (!url) {
@@ -2052,6 +2052,9 @@
           var email = document.getElementById("lead-email").value.trim();
           var phone = document.getElementById("lead-phone").value.trim();
           var website = document.getElementById("lead-website").value.trim();
+          if (website && !/^https?:\/\//i.test(website)) {
+            website = "https://" + website;
+          }
           var consent = document.getElementById("lead-consent").checked;
 
           var diagnosis = computeDiagnosis();
